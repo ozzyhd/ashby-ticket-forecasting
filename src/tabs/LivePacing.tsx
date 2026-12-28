@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import type { Baseline, BuyingPower, UpcomingShow } from "../types";
+import type { Baseline, BuyingPower, MetaAdsData, UpcomingShow } from "../types";
+import metaAdsJson from "../data/meta-ads.json";
 import { CornerFrame } from "../components/CornerFrame";
 import {
   adAction,
@@ -11,6 +12,8 @@ import { formatAud, formatInt, formatPct } from "../lib/format";
 import { lifecycleKindForCategory, phaseForDays } from "../lib/lifecycle";
 import { daysUntil, formatDateSafe } from "./helpers";
 import type { MelbourneClock } from "../lib/melbourne";
+
+const metaAds = metaAdsJson as MetaAdsData;
 
 export function LivePacing({
   baseline,
@@ -150,6 +153,28 @@ export function LivePacing({
                 >
                   Meta {action}
                 </span>
+                {metaAds.upcomingSignals[show.id] && (
+                  <>
+                    <span className="status track">
+                      Meta {formatAud(metaAds.upcomingSignals[show.id].spendAud, 0)} ·{" "}
+                      {metaAds.upcomingSignals[show.id].roas.toFixed(2)}x
+                    </span>
+                    <span
+                      className={`status ${
+                        metaAds.upcomingSignals[show.id].signal === "PUSH"
+                          ? "ahead"
+                          : metaAds.upcomingSignals[show.id].signal === "PULL BACK"
+                            ? "behind"
+                            : "track"
+                      }`}
+                    >
+                      {metaAds.upcomingSignals[show.id].signal}
+                    </span>
+                  </>
+                )}
+                {!metaAds.upcomingSignals[show.id] && show.id.includes("sikoti") && (
+                  <span className="status behind">No Meta campaign in this ad account</span>
+                )}
                 <span className="status track">{phase.label}</span>
                 <span
                   className={`status ${

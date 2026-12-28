@@ -208,6 +208,81 @@ export interface CompareData {
   events: CompareEvent[];
 }
 
+export interface MetaCampaign {
+  id: string;
+  name: string;
+  status: string;
+  objective: string;
+  dailyBudgetAud: number | null;
+  lifetimeBudgetAud: number | null;
+  spendAud: number;
+  spendLast7dAud: number;
+  purchases: number;
+  purchaseValueAud: number;
+  roas: number;
+  leads: number;
+  cplAud: number | null;
+  daysToEvent: number | null;
+  eventDate: string;
+  group: string;
+  leadGen: boolean;
+  recruiting: boolean;
+  signal: string;
+  actionNote: string;
+}
+
+export interface MetaAdsData {
+  overview: {
+    accountId: string;
+    accountName: string;
+    windowLabel: string;
+    generatedAtMelbourne: string;
+    spendAud: number;
+    impressions: number;
+    clicks: number;
+    purchases: number;
+    purchaseValueAud: number;
+    roas: number;
+    campaignCount: number;
+    activeCount: number;
+  };
+  monthly: Array<{
+    month: string;
+    label: string;
+    spendAud: number;
+    purchases: number;
+    purchaseValueAud: number;
+  }>;
+  campaigns: MetaCampaign[];
+  activeCampaigns: MetaCampaign[];
+  pausedCampaigns: MetaCampaign[];
+  weekday: Array<{
+    day: string;
+    actualSpendAud: number;
+    actualSharePct: number;
+    recommendedSharePct: number;
+    purchases: number;
+    costPerPurchaseAud: number;
+  }>;
+  events: Array<{
+    group: string;
+    spendAud: number;
+    purchases: number;
+    purchaseValueAud: number;
+    leads: number;
+    campaigns: number;
+    activeCampaigns: number;
+    roas: number;
+    eventfloSnapshotTickets: number | null;
+    eventflo: boolean;
+  }>;
+  upcomingSignals: Record<
+    string,
+    { spendAud: number; roas: number; signal: string; purchases: number }
+  >;
+  notes: string[];
+}
+
 export interface ForecastResult {
   conservativeTickets: number;
   expectedTickets: number;

@@ -8,6 +8,7 @@ Daily-use ticket trend and forecasting app for Ashby Projects (Nerve Melbourne, 
    - `daily_sales_baseline_summary.json`
    - `eventbrite_daily_ticket_sales.csv`
    - `event_catalogue.csv`
+   - `meta_ads/` with the weekly Meta Ads export files
 2. Run `npm run import-data`
 3. Commit, push, and redeploy
 

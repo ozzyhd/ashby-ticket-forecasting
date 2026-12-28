@@ -1,0 +1,721 @@
+{
+  "generated_at_melbourne": "2026-12-28 15:19 AEDT",
+  "today": "2026-12-28",
+  "day_of_week": [
+    {
+      "day_of_week": "Monday",
+      "days": 20,
+      "days_with_spend": 19,
+      "meta_spend_aud": 3516.61,
+      "avg_spend_per_day_aud": 175.83,
+      "meta_purchases": 26,
+      "meta_cost_per_purchase": 135.25,
+      "eventbrite_paid_tickets": 630,
+      "spend_per_eventbrite_ticket_aud": 5.58
+    },
+    {
+      "day_of_week": "Tuesday",
+      "days": 18,
+      "days_with_spend": 18,
+      "meta_spend_aud": 4038.24,
+      "avg_spend_per_day_aud": 224.35,
+      "meta_purchases": 50,
+      "meta_cost_per_purchase": 80.76,
+      "eventbrite_paid_tickets": 785,
+      "spend_per_eventbrite_ticket_aud": 5.14
+    },
+    {
+      "day_of_week": "Wednesday",
+      "days": 19,
+      "days_with_spend": 19,
+      "meta_spend_aud": 4842.22,
+      "avg_spend_per_day_aud": 254.85,
+      "meta_purchases": 48,
+      "meta_cost_per_purchase": 100.88,
+      "eventbrite_paid_tickets": 959,
+      "spend_per_eventbrite_ticket_aud": 5.05
+    },
+    {
+      "day_of_week": "Thursday",
+      "days": 21,
+      "days_with_spend": 19,
+      "meta_spend_aud": 4944.95,
+      "avg_spend_per_day_aud": 235.47,
+      "meta_purchases": 164,
+      "meta_cost_per_purchase": 30.15,
+      "eventbrite_paid_tickets": 1741,
+      "spend_per_eventbrite_ticket_aud": 2.84
+    },
+    {
+      "day_of_week": "Friday",
+      "days": 21,
+      "days_with_spend": 21,
+      "meta_spend_aud": 6278.61,
+      "avg_spend_per_day_aud": 298.98,
+      "meta_purchases": 68,
+      "meta_cost_per_purchase": 92.33,
+      "eventbrite_paid_tickets": 3235,
+      "spend_per_eventbrite_ticket_aud": 1.94
+    },
+    {
+      "day_of_week": "Saturday",
+      "days": 21,
+      "days_with_spend": 20,
+      "meta_spend_aud": 8254.97,
+      "avg_spend_per_day_aud": 393.09,
+      "meta_purchases": 99,
+      "meta_cost_per_purchase": 83.38,
+      "eventbrite_paid_tickets": 2948,
+      "spend_per_eventbrite_ticket_aud": 2.8
+    },
+    {
+      "day_of_week": "Sunday",
+      "days": 21,
+      "days_with_spend": 19,
+      "meta_spend_aud": 4680.28,
+      "avg_spend_per_day_aud": 222.87,
+      "meta_purchases": 54,
+      "meta_cost_per_purchase": 86.67,
+      "eventbrite_paid_tickets": 1072,
+      "spend_per_eventbrite_ticket_aud": 4.37
+    }
+  ],
+  "correlation": {
+    "same_day_spend_vs_eventbrite_tickets": 0.073,
+    "spend_vs_next_day_eventbrite_tickets": -0.012,
+    "days": 141,
+    "note": "Correlation across all Eventbrite events combined; Square door sales and Eventflo sales are not included."
+  },
+  "per_campaign_correlation": {
+    "120251341867000409": {
+      "campaign_name": "The Substation - On Sale -",
+      "days": 31,
+      "same_day": 0.223
+    },
+    "120252127515690409": {
+      "campaign_name": "OVERTIME | Airwolf Paradise & Ferreck Dawn (NL) - Thursday, September 24, 2026",
+      "days": 44,
+      "same_day": 0.755
+    },
+    "120252735065150409": {
+      "campaign_name": "Sandbox AP",
+      "days": 6,
+      "same_day": 0.826
+    },
+    "120253441105000409": {
+      "campaign_name": "Club Casa - On Sale - Tickets",
+      "days": 17,
+      "same_day": -0.156
+    },
+    "120253570888130409": {
+      "campaign_name": "Club Casa - Booth Packages - WhatsApp",
+      "days": 31,
+      "same_day": -0.247
+    },
+    "120253679517040409": {
+      "campaign_name": "Club Casa - On Sale - Tickets v2 (Club Casa pixel)",
+      "days": 14,
+      "same_day": 0.171
+    },
+    "120253743290930409": {
+      "campaign_name": "Club Casa - Birthdays - IG DM",
+      "days": 2,
+      "same_day": null
+    },
+    "120253754800860409": {
+      "campaign_name": "Club Casa - Birthdays - Typeform Leads",
+      "days": 27,
+      "same_day": -0.383
+    },
+    "120253811654580409": {
+      "campaign_name": "Club Casa - PICA Pin Drop (Anjunadeep) - Sat 5 Dec 6-11:30pm",
+      "days": 2,
+      "same_day": null
+    },
+    "120253793666350409": {
+      "campaign_name": "Club Casa - St Kilda Location - Sat 5 Dec 3-11pm",
+      "days": 2,
+      "same_day": null
+    },
+    "120253840614730409": {
+      "campaign_name": "Club Casa - Wk2 Tickets - Sat 12 Dec - CASA121226",
+      "days": 10,
+      "same_day": 0.734
+    },
+    "120253923192210409": {
+      "campaign_name": "Club Casa - Riviera Pin Drop - Sat 12 Dec 4pm-12am - CASA121226",
+      "days": 2,
+      "same_day": null
+    },
+    "120253870876980409": {
+      "campaign_name": "Club Casa - St Kilda Pin Drop - Sat 12 Dec 5-11:30pm - CASA121226",
+      "days": 2,
+      "same_day": null
+    },
+    "120253952426860409": {
+      "campaign_name": "Club Casa - Wk3 Tickets - Sat 19 Dec - CASA191226",
+      "days": 6,
+      "same_day": -0.305
+    },
+    "120253978207720409": {
+      "campaign_name": "Club Casa - Wk3 Engagement - Sat 19 Dec - CASA191226",
+      "days": 2,
+      "same_day": null
+    },
+    "120253978207410409": {
+      "campaign_name": "Club Casa - Wk3 Tickets Fri+Sat - Sat 19 Dec - CASA191226",
+      "days": 6,
+      "same_day": 0.974
+    },
+    "120254023979460409": {
+      "campaign_name": "Club Casa - Wk3 PICA Pin Drop - Sat 19 Dec - CASA191226",
+      "days": 1,
+      "same_day": null
+    },
+    "120253952427330409": {
+      "campaign_name": "Club Casa - Wk3 St Kilda Pin Drop - Sat 19 Dec - CASA191226",
+      "days": 2,
+      "same_day": null
+    },
+    "120254062221850409": {
+      "campaign_name": "Club Casa - Wk4 Engagement - Sat 26 Dec - CASA261226",
+      "days": 6,
+      "same_day": 0.941
+    },
+    "120254062430690409": {
+      "campaign_name": "Club Casa - Wk4 Tickets - Sat 26 Dec - CASA261226",
+      "days": 7,
+      "same_day": 0.921
+    },
+    "120254062567380409": {
+      "campaign_name": "Club Casa - Wk4 Birthdays - Typeform Leads - Sat 26 Dec - CASA261226",
+      "days": 1,
+      "same_day": null
+    },
+    "120254062566320409": {
+      "campaign_name": "Club Casa - Wk4 Website Booths - Sat 26 Dec - CASA261226",
+      "days": 1,
+      "same_day": null
+    },
+    "120254073260920409": {
+      "campaign_name": "Club Casa - Wk4 Website Booths Leads - Sat 26 Dec - CASA261226",
+      "days": 5,
+      "same_day": 0.784
+    },
+    "120254074495910409": {
+      "campaign_name": "Casa | Always-on | Website leads | clubcasa.au",
+      "days": 6,
+      "same_day": 0.701
+    },
+    "120254086377000409": {
+      "campaign_name": "Club Casa - Team Recruiting - Website Form Leads",
+      "days": 5,
+      "same_day": 0.404
+    },
+    "120254062579400409": {
+      "campaign_name": "Club Casa - Wk4 St Kilda Pin Drop - Sat 26 Dec - CASA261226",
+      "days": 2,
+      "same_day": null
+    }
+  },
+  "signals": [
+    {
+      "campaign_id": "120253570888130409",
+      "campaign_name": "Club Casa - Booth Packages - WhatsApp",
+      "effective_status": "PAUSED",
+      "signal": "PUSH",
+      "reasons": [
+        "tickets accelerating: 46 last 7d vs 13 prior 7d",
+        "campaign is PAUSED, not delivering",
+        "avg 20 AUD/day last 7d vs daily budget 20 AUD"
+      ],
+      "days_to_event": 12,
+      "next_event_date": "2027-01-09",
+      "matched_event_ids": [
+        "2004631443611",
+        "2004631444614",
+        "2004631445617",
+        "2004631446620"
+      ],
+      "external_event": null,
+      "match_method": "brand-level (no date in name)",
+      "spend_total_aud": 765.19,
+      "spend_last_7d_aud": 138.48,
+      "spend_prior_7d_aud": 138.99,
+      "tickets_last_7d": 46,
+      "tickets_prior_7d": 13,
+      "meta_purchases": 0,
+      "meta_roas": 0.0,
+      "daily_budget_aud": 20.0
+    },
+    {
+      "campaign_id": "120253714104300409",
+      "campaign_name": "Timber Yard - On Sale - Purchases v2 - Friday, January 22, 2027",
+      "effective_status": "ACTIVE",
+      "signal": "HOLD",
+      "reasons": [
+        "Meta ROAS 3.42, cost per purchase 48.18 AUD",
+        "25 days to event: build phase",
+        "tickets sold on Eventflo, not in Eventbrite baseline, so no blended CPA",
+        "4 leads at 758.90 AUD per lead",
+        "avg 42 AUD/day last 7d vs daily budget 72 AUD"
+      ],
+      "days_to_event": 25,
+      "next_event_date": "2027-01-22",
+      "matched_event_ids": [],
+      "external_event": "Yasmin Gardezi | testpress & BURNR at The Timber Yard (Eventflo)",
+      "match_method": "external event (not in Eventbrite baseline)",
+      "spend_total_aud": 3035.61,
+      "spend_last_7d_aud": 293.25,
+      "spend_prior_7d_aud": 863.67,
+      "tickets_last_7d": null,
+      "tickets_prior_7d": null,
+      "meta_purchases": 63,
+      "meta_roas": 3.42,
+      "daily_budget_aud": 72.0
+    },
+    {
+      "campaign_id": "120253754800860409",
+      "campaign_name": "Club Casa - Birthdays - Typeform Leads",
+      "effective_status": "ACTIVE",
+      "signal": "HOLD",
+      "reasons": [
+        "tickets accelerating: 46 last 7d vs 13 prior 7d",
+        "Meta ROAS 0.17, cost per purchase 160.21 AUD",
+        "12 days to event: ramp phase starts inside 14 days",
+        "80 leads at 14.02 AUD per lead",
+        "avg 45 AUD/day last 7d vs daily budget 20 AUD"
+      ],
+      "days_to_event": 12,
+      "next_event_date": "2027-01-09",
+      "matched_event_ids": [
+        "2004631443611",
+        "2004631444614",
+        "2004631445617",
+        "2004631446620"
+      ],
+      "external_event": null,
+      "match_method": "brand-level (no date in name)",
+      "spend_total_aud": 1121.47,
+      "spend_last_7d_aud": 312.03,
+      "spend_prior_7d_aud": 348.84,
+      "tickets_last_7d": 46,
+      "tickets_prior_7d": 13,
+      "meta_purchases": 7,
+      "meta_roas": 0.17,
+      "daily_budget_aud": 20.0
+    },
+    {
+      "campaign_id": "120253960194030409",
+      "campaign_name": "Justin Jay - Howler - On Sale Daily - Tue 15 Dec - JJHOWLER310127",
+      "effective_status": "ACTIVE",
+      "signal": "HOLD",
+      "reasons": [
+        "Meta ROAS 1.24, cost per purchase 63.93 AUD",
+        "34 days to event: early phase, steady spend",
+        "tickets sold on Eventflo, not in Eventbrite baseline, so no blended CPA",
+        "3 leads at 170.47 AUD per lead",
+        "avg 12 AUD/day last 7d vs daily budget 14 AUD"
+      ],
+      "days_to_event": 34,
+      "next_event_date": "2027-01-31",
+      "matched_event_ids": [],
+      "external_event": "Justin Jay at Howler (Eventflo)",
+      "match_method": "external event (not in Eventbrite baseline)",
+      "spend_total_aud": 511.41,
+      "spend_last_7d_aud": 81.92,
+      "spend_prior_7d_aud": 429.49,
+      "tickets_last_7d": null,
+      "tickets_prior_7d": null,
+      "meta_purchases": 8,
+      "meta_roas": 1.24,
+      "daily_budget_aud": 14.0
+    },
+    {
+      "campaign_id": "120253980847220409",
+      "campaign_name": "SHUFFA - Sign Ups - Sat 6 Feb - SHUFFA060227 - Leads - typeform",
+      "effective_status": "PAUSED",
+      "signal": "HOLD",
+      "reasons": [
+        "40 days to event: early phase, steady spend",
+        "campaign is PAUSED, not delivering",
+        "tickets sold on Eventflo, not in Eventbrite baseline, so no blended CPA",
+        "74 leads at 8.09 AUD per lead",
+        "avg 0 AUD/day last 7d vs daily budget 115 AUD"
+      ],
+      "days_to_event": 40,
+      "next_event_date": "2027-02-06",
+      "matched_event_ids": [],
+      "external_event": "SHUFFA at Bourke Street Courtyard (Eventflo)",
+      "match_method": "external event (not in Eventbrite baseline)",
+      "spend_total_aud": 598.37,
+      "spend_last_7d_aud": 0.0,
+      "spend_prior_7d_aud": 598.37,
+      "tickets_last_7d": null,
+      "tickets_prior_7d": null,
+      "meta_purchases": 2,
+      "meta_roas": 0.26,
+      "daily_budget_aud": 115.0
+    },
+    {
+      "campaign_id": "120253978207410409",
+      "campaign_name": "Club Casa - Wk3 Tickets Fri+Sat - Sat 19 Dec - CASA191226",
+      "effective_status": "PAUSED",
+      "signal": "PULL BACK",
+      "reasons": [
+        "matched event has passed",
+        "campaign is PAUSED, not delivering",
+        "3 leads at 283.33 AUD per lead"
+      ],
+      "days_to_event": -9,
+      "next_event_date": "2026-12-19",
+      "matched_event_ids": [
+        "2004631445617"
+      ],
+      "external_event": null,
+      "match_method": "keyword+date in name",
+      "spend_total_aud": 849.99,
+      "spend_last_7d_aud": 0.0,
+      "spend_prior_7d_aud": 849.99,
+      "tickets_last_7d": 0,
+      "tickets_prior_7d": 10,
+      "meta_purchases": 4,
+      "meta_roas": 0.16,
+      "daily_budget_aud": null
+    },
+    {
+      "campaign_id": "120254062221850409",
+      "campaign_name": "Club Casa - Wk4 Engagement - Sat 26 Dec - CASA261226",
+      "effective_status": "PAUSED",
+      "signal": "PULL BACK",
+      "reasons": [
+        "matched event has passed",
+        "campaign is PAUSED, not delivering"
+      ],
+      "days_to_event": -2,
+      "next_event_date": "2026-12-26",
+      "matched_event_ids": [
+        "2004631446620"
+      ],
+      "external_event": null,
+      "match_method": "keyword+date in name",
+      "spend_total_aud": 697.01,
+      "spend_last_7d_aud": 696.87,
+      "spend_prior_7d_aud": 0.14,
+      "tickets_last_7d": 46,
+      "tickets_prior_7d": 3,
+      "meta_purchases": 0,
+      "meta_roas": 0.0,
+      "daily_budget_aud": null
+    },
+    {
+      "campaign_id": "120254062430690409",
+      "campaign_name": "Club Casa - Wk4 Tickets - Sat 26 Dec - CASA261226",
+      "effective_status": "PAUSED",
+      "signal": "PULL BACK",
+      "reasons": [
+        "matched event has passed",
+        "Meta ROAS 0.54, cost per purchase 100.00 AUD",
+        "campaign is PAUSED, not delivering",
+        "2 leads at 400.00 AUD per lead"
+      ],
+      "days_to_event": -2,
+      "next_event_date": "2026-12-26",
+      "matched_event_ids": [
+        "2004631446620"
+      ],
+      "external_event": null,
+      "match_method": "keyword+date in name",
+      "spend_total_aud": 800.0,
+      "spend_last_7d_aud": 799.69,
+      "spend_prior_7d_aud": 0.31,
+      "tickets_last_7d": 46,
+      "tickets_prior_7d": 3,
+      "meta_purchases": 8,
+      "meta_roas": 0.54,
+      "daily_budget_aud": null
+    },
+    {
+      "campaign_id": "120254062567380409",
+      "campaign_name": "Club Casa - Wk4 Birthdays - Typeform Leads - Sat 26 Dec - CASA261226",
+      "effective_status": "",
+      "signal": "PULL BACK",
+      "reasons": [
+        "matched event has passed",
+        "campaign is not listed, not delivering"
+      ],
+      "days_to_event": -2,
+      "next_event_date": "2026-12-26",
+      "matched_event_ids": [
+        "2004631446620"
+      ],
+      "external_event": null,
+      "match_method": "keyword+date in name",
+      "spend_total_aud": 35.15,
+      "spend_last_7d_aud": 35.15,
+      "spend_prior_7d_aud": 0,
+      "tickets_last_7d": 46,
+      "tickets_prior_7d": 3,
+      "meta_purchases": 0,
+      "meta_roas": 0.0,
+      "daily_budget_aud": null
+    },
+    {
+      "campaign_id": "120254062566320409",
+      "campaign_name": "Club Casa - Wk4 Website Booths - Sat 26 Dec - CASA261226",
+      "effective_status": "PAUSED",
+      "signal": "PULL BACK",
+      "reasons": [
+        "matched event has passed",
+        "campaign is PAUSED, not delivering"
+      ],
+      "days_to_event": -2,
+      "next_event_date": "2026-12-26",
+      "matched_event_ids": [
+        "2004631446620"
+      ],
+      "external_event": null,
+      "match_method": "keyword+date in name",
+      "spend_total_aud": 24.96,
+      "spend_last_7d_aud": 24.96,
+      "spend_prior_7d_aud": 0,
+      "tickets_last_7d": 46,
+      "tickets_prior_7d": 3,
+      "meta_purchases": 0,
+      "meta_roas": 0.0,
+      "daily_budget_aud": null
+    },
+    {
+      "campaign_id": "120254073260920409",
+      "campaign_name": "Club Casa - Wk4 Website Booths Leads - Sat 26 Dec - CASA261226",
+      "effective_status": "PAUSED",
+      "signal": "PULL BACK",
+      "reasons": [
+        "matched event has passed",
+        "campaign is PAUSED, not delivering",
+        "3 leads at 58.27 AUD per lead"
+      ],
+      "days_to_event": -2,
+      "next_event_date": "2026-12-26",
+      "matched_event_ids": [
+        "2004631446620"
+      ],
+      "external_event": null,
+      "match_method": "keyword+date in name",
+      "spend_total_aud": 174.82,
+      "spend_last_7d_aud": 174.82,
+      "spend_prior_7d_aud": 0,
+      "tickets_last_7d": 46,
+      "tickets_prior_7d": 3,
+      "meta_purchases": 1,
+      "meta_roas": 0.1,
+      "daily_budget_aud": null
+    },
+    {
+      "campaign_id": "120254074495910409",
+      "campaign_name": "Casa | Always-on | Website leads | clubcasa.au",
+      "effective_status": "PAUSED",
+      "signal": "PUSH",
+      "reasons": [
+        "tickets accelerating: 46 last 7d vs 13 prior 7d",
+        "campaign is PAUSED, not delivering",
+        "2 leads at 102.52 AUD per lead",
+        "avg 29 AUD/day last 7d vs daily budget 40 AUD"
+      ],
+      "days_to_event": 12,
+      "next_event_date": "2027-01-09",
+      "matched_event_ids": [
+        "2004631446620"
+      ],
+      "external_event": null,
+      "match_method": "brand-level (no date in name)",
+      "spend_total_aud": 205.03,
+      "spend_last_7d_aud": 205.03,
+      "spend_prior_7d_aud": 0,
+      "tickets_last_7d": 46,
+      "tickets_prior_7d": 13,
+      "meta_purchases": 1,
+      "meta_roas": 0.08,
+      "daily_budget_aud": 40.0
+    },
+    {
+      "campaign_id": "120254069000190409",
+      "campaign_name": "SHUFFA - On Sale - Wed 23 Dec - SHUFFA060227",
+      "effective_status": "ACTIVE",
+      "signal": "HOLD",
+      "reasons": [
+        "40 days to event: early phase, steady spend",
+        "tickets sold on Eventflo, not in Eventbrite baseline, so no blended CPA",
+        "1 leads at 85.54 AUD per lead",
+        "avg 12 AUD/day last 7d vs daily budget 28 AUD"
+      ],
+      "days_to_event": 40,
+      "next_event_date": "2027-02-06",
+      "matched_event_ids": [],
+      "external_event": "SHUFFA at Bourke Street Courtyard (Eventflo)",
+      "match_method": "external event (not in Eventbrite baseline)",
+      "spend_total_aud": 85.54,
+      "spend_last_7d_aud": 85.54,
+      "spend_prior_7d_aud": 0,
+      "tickets_last_7d": null,
+      "tickets_prior_7d": null,
+      "meta_purchases": 3,
+      "meta_roas": 2.19,
+      "daily_budget_aud": 28.0
+    },
+    {
+      "campaign_id": "120254086377000409",
+      "campaign_name": "Club Casa - Team Recruiting - Website Form Leads",
+      "effective_status": "ACTIVE",
+      "signal": "PUSH",
+      "reasons": [
+        "tickets accelerating: 46 last 7d vs 13 prior 7d",
+        "6 leads at 12.87 AUD per lead",
+        "avg 11 AUD/day last 7d vs daily budget 10 AUD"
+      ],
+      "days_to_event": 12,
+      "next_event_date": "2027-01-09",
+      "matched_event_ids": [
+        "2004631446620"
+      ],
+      "external_event": null,
+      "match_method": "brand-level (no date in name)",
+      "spend_total_aud": 77.23,
+      "spend_last_7d_aud": 77.23,
+      "spend_prior_7d_aud": 0,
+      "tickets_last_7d": 46,
+      "tickets_prior_7d": 13,
+      "meta_purchases": 0,
+      "meta_roas": 0.0,
+      "daily_budget_aud": 10.0
+    },
+    {
+      "campaign_id": "120254094033200409",
+      "campaign_name": "Justin Jay - Boxing Day Sale - Thu 24 Dec - JJHOWLER310127",
+      "effective_status": "PAUSED",
+      "signal": "HOLD",
+      "reasons": [
+        "Meta ROAS 1.15, cost per purchase 36.84 AUD",
+        "34 days to event: early phase, steady spend",
+        "campaign is PAUSED, not delivering",
+        "tickets sold on Eventflo, not in Eventbrite baseline, so no blended CPA",
+        "avg 126 AUD/day last 7d vs daily budget 150 AUD"
+      ],
+      "days_to_event": 34,
+      "next_event_date": "2027-01-31",
+      "matched_event_ids": [],
+      "external_event": "Justin Jay at Howler (Eventflo)",
+      "match_method": "external event (not in Eventbrite baseline)",
+      "spend_total_aud": 884.27,
+      "spend_last_7d_aud": 884.27,
+      "spend_prior_7d_aud": 0,
+      "tickets_last_7d": null,
+      "tickets_prior_7d": null,
+      "meta_purchases": 24,
+      "meta_roas": 1.15,
+      "daily_budget_aud": 150.0
+    },
+    {
+      "campaign_id": "120254093975330409",
+      "campaign_name": "SHUFFA - Boxing Day Sale - Thu 24 Dec - SHUFFA060227",
+      "effective_status": "PAUSED",
+      "signal": "HOLD",
+      "reasons": [
+        "Meta ROAS 1.41, cost per purchase 47.49 AUD",
+        "40 days to event: early phase, steady spend",
+        "campaign is PAUSED, not delivering",
+        "tickets sold on Eventflo, not in Eventbrite baseline, so no blended CPA",
+        "avg 109 AUD/day last 7d vs daily budget 100 AUD"
+      ],
+      "days_to_event": 40,
+      "next_event_date": "2027-02-06",
+      "matched_event_ids": [],
+      "external_event": "SHUFFA at Bourke Street Courtyard (Eventflo)",
+      "match_method": "external event (not in Eventbrite baseline)",
+      "spend_total_aud": 759.8,
+      "spend_last_7d_aud": 759.8,
+      "spend_prior_7d_aud": 0,
+      "tickets_last_7d": null,
+      "tickets_prior_7d": null,
+      "meta_purchases": 16,
+      "meta_roas": 1.41,
+      "daily_budget_aud": 100.0
+    },
+    {
+      "campaign_id": "120254093975230409",
+      "campaign_name": "Yasmin Gardezi - Boxing Day Sale - Thu 24 Dec - Friday, January 22, 2027",
+      "effective_status": "PAUSED",
+      "signal": "HOLD",
+      "reasons": [
+        "Meta ROAS 3.27, cost per purchase 45.19 AUD",
+        "25 days to event: build phase",
+        "campaign is PAUSED, not delivering",
+        "tickets sold on Eventflo, not in Eventbrite baseline, so no blended CPA",
+        "2 leads at 1016.67 AUD per lead",
+        "avg 290 AUD/day last 7d vs daily budget 600 AUD"
+      ],
+      "days_to_event": 25,
+      "next_event_date": "2027-01-22",
+      "matched_event_ids": [],
+      "external_event": "Yasmin Gardezi | testpress & BURNR at The Timber Yard (Eventflo)",
+      "match_method": "external event (not in Eventbrite baseline)",
+      "spend_total_aud": 2033.35,
+      "spend_last_7d_aud": 2033.35,
+      "spend_prior_7d_aud": 0,
+      "tickets_last_7d": null,
+      "tickets_prior_7d": null,
+      "meta_purchases": 45,
+      "meta_roas": 3.27,
+      "daily_budget_aud": 600.0
+    },
+    {
+      "campaign_id": "120254062579400409",
+      "campaign_name": "Club Casa - Wk4 St Kilda Pin Drop - Sat 26 Dec - CASA261226",
+      "effective_status": "PAUSED",
+      "signal": "PULL BACK",
+      "reasons": [
+        "matched event has passed",
+        "campaign is PAUSED, not delivering"
+      ],
+      "days_to_event": -2,
+      "next_event_date": "2026-12-26",
+      "matched_event_ids": [
+        "2004631446620"
+      ],
+      "external_event": null,
+      "match_method": "keyword+date in name",
+      "spend_total_aud": 300.0,
+      "spend_last_7d_aud": 300.0,
+      "spend_prior_7d_aud": 0,
+      "tickets_last_7d": 46,
+      "tickets_prior_7d": 3,
+      "meta_purchases": 0,
+      "meta_roas": 0.0,
+      "daily_budget_aud": null
+    },
+    {
+      "campaign_id": "120254152411550409",
+      "campaign_name": "Club Casa - Booth Packages - Website Leads",
+      "effective_status": "ACTIVE",
+      "signal": "HOLD",
+      "reasons": [
+        "12 days to event: ramp phase starts inside 14 days",
+        "avg 0 AUD/day last 7d vs daily budget 10 AUD"
+      ],
+      "days_to_event": 12,
+      "next_event_date": "2027-01-09",
+      "matched_event_ids": [],
+      "external_event": null,
+      "match_method": "brand-level, next Club Casa night",
+      "spend_total_aud": 2.74,
+      "spend_last_7d_aud": 2.74,
+      "spend_prior_7d_aud": 0,
+      "tickets_last_7d": null,
+      "tickets_prior_7d": null,
+      "meta_purchases": 0,
+      "meta_roas": 0.0,
+      "daily_budget_aud": 10.0
+    }
+  ],
+  "rules": "PUSH: 7 or fewer days to event, or matched tickets up more than 30% week on week. HOLD: otherwise. PULL BACK: event passed, or tickets down more than 30% week on week while spend held or rose. Meta ROAS under 1 downgrades a PUSH to HOLD outside event week."
+}

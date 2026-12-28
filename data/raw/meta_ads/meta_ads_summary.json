@@ -1,0 +1,389 @@
+{
+  "generated_at_melbourne": "2026-12-28 15:19 AEDT",
+  "account_id": "act_1281049080328470",
+  "api_version": "v21.0",
+  "requested_window": {
+    "since": "2025-01-01",
+    "until": "2026-12-28"
+  },
+  "token": {
+    "token_present": true,
+    "token_length": 202,
+    "token_looks_like_meta_token": true,
+    "working": true,
+    "identity": {
+      "id": "122108057559534522",
+      "name": "grokbot"
+    },
+    "permissions": [
+      {
+        "permission": "ads_read",
+        "status": "granted"
+      },
+      {
+        "permission": "business_management",
+        "status": "granted"
+      },
+      {
+        "permission": "public_profile",
+        "status": "granted"
+      }
+    ],
+    "debug_token": {
+      "is_valid": true,
+      "type": "SYSTEM_USER",
+      "app_id": "1671836791311718",
+      "scopes": [
+        "ads_read",
+        "business_management",
+        "public_profile"
+      ],
+      "expires_at": 0,
+      "expires_at_melbourne": "never (0)",
+      "data_access_expires_at": 0,
+      "data_access_expires_at_melbourne": "never (0)"
+    },
+    "visible_ad_accounts": [
+      {
+        "id": "act_1281049080328470",
+        "account_id": "1281049080328470",
+        "account_status": 1,
+        "currency": "AUD",
+        "name": "Ashby Projects Ad Account",
+        "timezone_name": "Australia/Sydney"
+      }
+    ],
+    "account": {
+      "id": "act_1281049080328470",
+      "currency": "AUD",
+      "account_status": 1,
+      "name": "Ashby Projects Ad Account",
+      "timezone_name": "Australia/Sydney",
+      "amount_spent": "3645918",
+      "created_time": "2026-05-08T14:29:14+1000"
+    }
+  },
+  "status": "ok",
+  "chunks": [
+    {
+      "level": "account",
+      "since": "2025-01-01",
+      "until": "2025-01-31",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2025-02-01",
+      "until": "2025-02-28",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2025-03-01",
+      "until": "2025-03-31",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2025-04-01",
+      "until": "2025-04-30",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2025-05-01",
+      "until": "2025-05-31",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2025-06-01",
+      "until": "2025-06-30",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2025-07-01",
+      "until": "2025-07-31",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2025-08-01",
+      "until": "2025-08-31",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2025-09-01",
+      "until": "2025-09-30",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2025-10-01",
+      "until": "2025-10-31",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2025-11-01",
+      "until": "2025-11-30",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2025-12-01",
+      "until": "2025-12-31",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2026-01-01",
+      "until": "2026-01-31",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2026-02-01",
+      "until": "2026-02-28",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2026-03-01",
+      "until": "2026-03-31",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2026-04-01",
+      "until": "2026-04-30",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2026-05-01",
+      "until": "2026-05-31",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2026-06-01",
+      "until": "2026-06-30",
+      "rows": 0
+    },
+    {
+      "level": "account",
+      "since": "2026-07-01",
+      "until": "2026-07-31",
+      "rows": 30
+    },
+    {
+      "level": "account",
+      "since": "2026-08-01",
+      "until": "2026-08-31",
+      "rows": 27
+    },
+    {
+      "level": "account",
+      "since": "2026-09-01",
+      "until": "2026-09-30",
+      "rows": 28
+    },
+    {
+      "level": "account",
+      "since": "2026-10-01",
+      "until": "2026-10-31",
+      "rows": 1
+    },
+    {
+      "level": "account",
+      "since": "2026-11-01",
+      "until": "2026-11-30",
+      "rows": 27
+    },
+    {
+      "level": "account",
+      "since": "2026-12-01",
+      "until": "2026-12-28",
+      "rows": 28
+    },
+    {
+      "level": "campaign",
+      "since": "2025-01-01",
+      "until": "2025-01-31",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2025-02-01",
+      "until": "2025-02-28",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2025-03-01",
+      "until": "2025-03-31",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2025-04-01",
+      "until": "2025-04-30",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2025-05-01",
+      "until": "2025-05-31",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2025-06-01",
+      "until": "2025-06-30",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2025-07-01",
+      "until": "2025-07-31",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2025-08-01",
+      "until": "2025-08-31",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2025-09-01",
+      "until": "2025-09-30",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2025-10-01",
+      "until": "2025-10-31",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2025-11-01",
+      "until": "2025-11-30",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2025-12-01",
+      "until": "2025-12-31",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2026-01-01",
+      "until": "2026-01-31",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2026-02-01",
+      "until": "2026-02-28",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2026-03-01",
+      "until": "2026-03-31",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2026-04-01",
+      "until": "2026-04-30",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2026-05-01",
+      "until": "2026-05-31",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2026-06-01",
+      "until": "2026-06-30",
+      "rows": 0
+    },
+    {
+      "level": "campaign",
+      "since": "2026-07-01",
+      "until": "2026-07-31",
+      "rows": 33
+    },
+    {
+      "level": "campaign",
+      "since": "2026-08-01",
+      "until": "2026-08-31",
+      "rows": 27
+    },
+    {
+      "level": "campaign",
+      "since": "2026-09-01",
+      "until": "2026-09-30",
+      "rows": 31
+    },
+    {
+      "level": "campaign",
+      "since": "2026-10-01",
+      "until": "2026-10-31",
+      "rows": 1
+    },
+    {
+      "level": "campaign",
+      "since": "2026-11-01",
+      "until": "2026-11-30",
+      "rows": 74
+    },
+    {
+      "level": "campaign",
+      "since": "2026-12-01",
+      "until": "2026-12-28",
+      "rows": 199
+    }
+  ],
+  "files": {
+    "meta_daily_account_spend.csv": {
+      "rows": 141,
+      "first_date": "2026-07-02",
+      "last_date": "2026-12-28"
+    },
+    "meta_daily_campaign_spend.csv": {
+      "rows": 365,
+      "first_date": "2026-07-02",
+      "last_date": "2026-12-28",
+      "campaigns": 40
+    },
+    "meta_campaigns_active.json": {
+      "campaigns": 39,
+      "active": 6
+    }
+  },
+  "account_spend_by_year": {
+    "2026": {
+      "spend": 36555.88,
+      "impressions": 2366241,
+      "clicks": 43143,
+      "purchases": 509.0,
+      "purchase_value": 52737.19,
+      "days": 141
+    }
+  },
+  "notes": [
+    "Daily rows use the ad account timezone (Australia/Sydney).",
+    "purchases = omni_purchase, falling back to purchase, then pixel purchase. Variants kept in separate columns.",
+    "Budgets are converted from cents to AUD."
+  ]
+}

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildMetaAds } from "./import-meta-ads.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rawDir = path.join(root, "data", "raw");
@@ -521,6 +522,8 @@ fs.writeFileSync(path.join(outDir, "upcoming.json"), JSON.stringify(upcoming, nu
 fs.writeFileSync(path.join(outDir, "meta.json"), JSON.stringify(meta, null, 2));
 fs.writeFileSync(path.join(outDir, "lifecycle.json"), JSON.stringify(lifecycle, null, 2));
 fs.writeFileSync(path.join(outDir, "compare.json"), JSON.stringify(compare));
+const metaAds = buildMetaAds({ rawDir, parseCsv, baseline, upcoming });
+fs.writeFileSync(path.join(outDir, "meta-ads.json"), JSON.stringify(metaAds));
 
 console.log(
   `Imported ${archiveEvents.length} archive events, ${salesRows.length} daily sales rows, ${upcoming.length} upcoming shows.`,
@@ -529,3 +532,6 @@ console.log(
   `Lifecycle standalone ${lifecycle.standalone.paidTickets} tickets, club nights ${lifecycle.clubNights.paidTickets} tickets.`,
 );
 console.log(`Compare catalogue ${compare.events.length} events.`);
+console.log(
+  `Meta Ads ${metaAds.overview.campaignCount} campaigns, ${metaAds.overview.activeCount} active, spend ${metaAds.overview.spendAud}.`,
+);
