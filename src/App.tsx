@@ -9,6 +9,7 @@ import { LivePacing } from "./tabs/LivePacing";
 import { Forecaster } from "./tabs/Forecaster";
 import { Trends } from "./tabs/Trends";
 import { Archive } from "./tabs/Archive";
+import { Compare } from "./tabs/Compare";
 
 const baseline = baselineJson as Baseline;
 const meta = metaJson as Meta;
@@ -17,6 +18,7 @@ const TABS = [
   { id: "live", label: "Live Upcoming Shows" },
   { id: "forecast", label: "Ticket Sales Forecaster" },
   { id: "trends", label: "Historical Trends" },
+  { id: "compare", label: "Compare Events" },
   { id: "archive", label: "Event Archive" },
 ] as const;
 
@@ -112,6 +114,7 @@ export default function App() {
           />
         )}
         {tab === "trends" && <Trends baseline={baseline} meta={meta} />}
+        {tab === "compare" && <Compare />}
         {tab === "archive" && <Archive />}
       </div>
     </div>

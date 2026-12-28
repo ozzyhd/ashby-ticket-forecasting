@@ -164,6 +164,50 @@ export interface Meta {
   coverageNote: string;
 }
 
+export interface ComparePacingPoint {
+  daysOut: number;
+  dailyTickets: number;
+  cumulativeTickets: number;
+  cumulativePct: number;
+}
+
+export interface CompareWeekday {
+  day: string;
+  paidTickets: number;
+  sharePct: number;
+}
+
+export interface CompareEvent {
+  id: string;
+  name: string;
+  displayName?: string;
+  upcomingId?: string;
+  category: string;
+  eventDate: string;
+  venue: string;
+  status: string;
+  source: string;
+  hasDailySeries: boolean;
+  paidTickets: number;
+  faceRevenueAud: number;
+  grossRevenueAud: number;
+  avgTicketPriceAud: number;
+  peakDayTickets: number;
+  final7SharePct: number;
+  daysOnSale: number;
+  firstSaleDate: string;
+  lastSaleDate: string;
+  maxDaysOut: number;
+  pacing: ComparePacingPoint[];
+  weekday: CompareWeekday[];
+}
+
+export interface CompareData {
+  defaultEventA: string;
+  defaultEventB: string;
+  events: CompareEvent[];
+}
+
 export interface ForecastResult {
   conservativeTickets: number;
   expectedTickets: number;

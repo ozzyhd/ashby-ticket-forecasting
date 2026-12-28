@@ -480,6 +480,53 @@ tbody tr:hover {
   justify-self: start;
 }
 
+.compare-pickers,
+.compare-heads,
+.compare-kpis {
+  display: grid;
+  gap: 12px;
+}
+
+.compare-pickers,
+.compare-heads {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 12px;
+}
+
+.compare-picker {
+  display: grid;
+  gap: 10px;
+}
+
+.compare-kpis {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.compare-kpi-values {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0 8px;
+}
+
+.compare-kpi-values strong {
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--lime);
+  font-size: 20px;
+}
+
+.compare-kpi-values strong.white {
+  color: var(--white);
+}
+
+@media (max-width: 960px) {
+  .compare-pickers,
+  .compare-heads,
+  .compare-kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 960px) {
   .lifecycle-row {
     grid-template-columns: 1fr;

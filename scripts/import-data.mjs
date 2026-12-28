@@ -367,6 +367,141 @@ const upcoming = [
   },
 ];
 
+const WEEKDAYS = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+
+function daysBetween(startIso, endIso) {
+  const start = Date.parse(`${startIso}T00:00:00Z`);
+  const end = Date.parse(`${endIso}T00:00:00Z`);
+  return Math.round((end - start) / 86_400_000);
+}
+
+function buildCompareEvent(event, sales) {
+  const rows = [...sales].sort((a, b) => a.saleDate.localeCompare(b.saleDate));
+  const paidTickets = rows.reduce((sum, row) => sum + row.paidTickets, 0) || event.paidTickets;
+  const faceRevenue = rows.reduce((sum, row) => sum + row.faceRevenueAud, 0);
+  const grossRevenue = rows.reduce((sum, row) => sum + row.grossRevenueAud, 0);
+  const peakDayTickets = rows.reduce((max, row) => Math.max(max, row.paidTickets), 0);
+  const final7Tickets = rows.reduce((sum, row) => {
+    const days = row.daysOut < 0 ? 0 : row.daysOut;
+    return days <= 7 ? sum + row.paidTickets : sum;
+  }, 0);
+  const firstSaleDate = rows[0]?.saleDate ?? event.eventDate;
+  const lastSaleDate = rows[rows.length - 1]?.saleDate ?? event.eventDate;
+  const daysOnSale = Math.max(1, daysBetween(firstSaleDate, lastSaleDate) + 1);
+  const byDays = new Map();
+  const weekdayTickets = Object.fromEntries(WEEKDAYS.map((day) => [day, 0]));
+  for (const row of rows) {
+    const days = row.daysOut < 0 ? 0 : row.daysOut;
+    byDays.set(days, (byDays.get(days) ?? 0) + row.paidTickets);
+    if (weekdayTickets[row.dayOfWeek] !== undefined) {
+      weekdayTickets[row.dayOfWeek] += row.paidTickets;
+    }
+  }
+  const maxDays = Math.max(0, ...byDays.keys(), 0);
+  const pacing = [];
+  let cumulative = 0;
+  for (let days = maxDays; days >= 0; days -= 1) {
+    const daily = byDays.get(days) ?? 0;
+    cumulative += daily;
+    pacing.push({
+      daysOut: days,
+      dailyTickets: daily,
+      cumulativeTickets: cumulative,
+      cumulativePct: paidTickets ? Math.round((cumulative / paidTickets) * 1000) / 10 : 0,
+    });
+  }
+  return {
+    id: event.eventId,
+    name: event.eventName,
+    category: event.category,
+    eventDate: event.eventDate,
+    venue: event.venue,
+    status: event.status,
+    source: "Eventbrite",
+    hasDailySeries: rows.length > 0,
+    paidTickets,
+    faceRevenueAud: Math.round(faceRevenue * 100) / 100,
+    grossRevenueAud: Math.round(grossRevenue * 100) / 100,
+    avgTicketPriceAud: paidTickets ? Math.round((faceRevenue / paidTickets) * 100) / 100 : 0,
+    peakDayTickets,
+    final7SharePct: paidTickets ? Math.round((final7Tickets / paidTickets) * 1000) / 10 : 0,
+    daysOnSale,
+    firstSaleDate,
+    lastSaleDate,
+    maxDaysOut: maxDays,
+    pacing,
+    weekday: WEEKDAYS.map((day) => ({
+      day,
+      paidTickets: weekdayTickets[day],
+      sharePct: paidTickets ? Math.round((weekdayTickets[day] / paidTickets) * 1000) / 10 : 0,
+    })),
+  };
+}
+
+const compareEvents = catalogue
+  .filter((event) => MAIN_CATEGORIES.has(event.category) && event.paidTickets > 0)
+  .map((event) => buildCompareEvent(event, salesByEvent[event.eventId] ?? []))
+  .sort((a, b) => b.eventDate.localeCompare(a.eventDate) || a.name.localeCompare(b.name));
+
+const eventbriteIds = new Set(compareEvents.map((event) => event.id));
+for (const show of upcoming) {
+  const showKey = show.name.toLowerCase();
+  const matched = compareEvents.find((event) => {
+    if (event.eventDate !== show.eventDate) return false;
+    const eventName = event.name.toLowerCase();
+    if (showKey.includes("sikoti") && eventName.includes("sikoti")) return true;
+    return eventName.includes(showKey.split(" ")[0]);
+  });
+  if (matched) {
+    matched.upcomingId = show.id;
+    matched.displayName = show.name;
+    continue;
+  }
+  if (eventbriteIds.has(show.id)) continue;
+  compareEvents.unshift({
+    id: show.id,
+    name: show.name,
+    displayName: show.name,
+    category: show.category,
+    eventDate: show.eventDate,
+    venue: show.venue,
+    status: "live",
+    source: show.platform,
+    hasDailySeries: false,
+    paidTickets: show.sold,
+    faceRevenueAud: show.faceRevenue,
+    grossRevenueAud: show.faceRevenue,
+    avgTicketPriceAud: show.avgPrice,
+    peakDayTickets: 0,
+    final7SharePct: 0,
+    daysOnSale: 0,
+    firstSaleDate: "",
+    lastSaleDate: "",
+    maxDaysOut: 0,
+    pacing: [],
+    weekday: WEEKDAYS.map((day) => ({ day, paidTickets: 0, sharePct: 0 })),
+  });
+}
+
+const sikoti = compareEvents.find((event) => event.name.toLowerCase().includes("sikoti"));
+const comparable =
+  compareEvents.find((event) => event.name.includes("Four To Eight")) ??
+  compareEvents.find((event) => event.category === "Standalone Shows" && event.status === "completed");
+
+const compare = {
+  defaultEventA: sikoti?.id ?? compareEvents[0]?.id ?? "",
+  defaultEventB: comparable?.id ?? compareEvents[1]?.id ?? "",
+  events: compareEvents,
+};
+
 const meta = {
   generatedAtMelbourne: baseline.generated_at_melbourne,
   dataUpdatedLabel: "28 DEC 2026 (WEEKLY AUTO-SYNC)",
@@ -385,6 +520,7 @@ fs.writeFileSync(path.join(outDir, "daily-sales.json"), JSON.stringify(salesByEv
 fs.writeFileSync(path.join(outDir, "upcoming.json"), JSON.stringify(upcoming, null, 2));
 fs.writeFileSync(path.join(outDir, "meta.json"), JSON.stringify(meta, null, 2));
 fs.writeFileSync(path.join(outDir, "lifecycle.json"), JSON.stringify(lifecycle, null, 2));
+fs.writeFileSync(path.join(outDir, "compare.json"), JSON.stringify(compare));
 
 console.log(
   `Imported ${archiveEvents.length} archive events, ${salesRows.length} daily sales rows, ${upcoming.length} upcoming shows.`,
@@ -392,3 +528,4 @@ console.log(
 console.log(
   `Lifecycle standalone ${lifecycle.standalone.paidTickets} tickets, club nights ${lifecycle.clubNights.paidTickets} tickets.`,
 );
+console.log(`Compare catalogue ${compare.events.length} events.`);
