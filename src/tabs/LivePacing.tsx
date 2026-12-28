@@ -8,6 +8,7 @@ import {
   paceStatus,
 } from "../lib/forecast";
 import { formatAud, formatInt, formatPct } from "../lib/format";
+import { lifecycleKindForCategory, phaseForDays } from "../lib/lifecycle";
 import { daysUntil, formatDateSafe } from "./helpers";
 import type { MelbourneClock } from "../lib/melbourne";
 
@@ -119,6 +120,10 @@ export function LivePacing({
         const pctBreakEven = show.breakEven ? (show.sold / show.breakEven) * 100 : 0;
         const remaining = Math.max(0, show.target - show.sold);
         const dailyPace = remaining / Math.max(daysOut, 1);
+        const phase = phaseForDays(
+          lifecycleKindForCategory(show.forecastCategory || show.category),
+          daysOut,
+        );
 
         return (
           <CornerFrame key={show.id} className="show-card">
@@ -144,6 +149,18 @@ export function LivePacing({
                   }`}
                 >
                   Meta {action}
+                </span>
+                <span className="status track">{phase.label}</span>
+                <span
+                  className={`status ${
+                    phase.action === "HOLD / RETARGET"
+                      ? "track"
+                      : phase.action === "FINAL CALL"
+                        ? "behind"
+                        : "ahead"
+                  }`}
+                >
+                  {phase.action}
                 </span>
               </div>
             </div>

@@ -77,6 +77,26 @@ const MAIN_CATEGORIES = new Set([
   "Standalone Shows",
 ]);
 
+const CLUB_CATEGORIES = new Set(["Nerve Melbourne", "Stamina Club", "Club Casa"]);
+
+const STANDALONE_PHASES = [
+  { id: "launch", label: "Launch / 60+ Days Out", minDays: 60, maxDays: 999 },
+  { id: "d30-59", label: "30-59 Days Out", minDays: 30, maxDays: 59 },
+  { id: "d15-29", label: "15-29 Days Out", minDays: 15, maxDays: 29 },
+  { id: "d8-14", label: "8-14 Days Out", minDays: 8, maxDays: 14 },
+  { id: "final-week", label: "Final Week / 4-7 Days Out", minDays: 4, maxDays: 7 },
+  { id: "final-72h", label: "Final 72h / 1-3 Days Out", minDays: 1, maxDays: 3 },
+  { id: "event-day", label: "Event Day / 0 Days Out", minDays: 0, maxDays: 0 },
+];
+
+const CLUB_PHASES = [
+  { id: "d15-plus", label: "15+ Days Out", minDays: 15, maxDays: 999 },
+  { id: "d8-14", label: "8-14 Days Out", minDays: 8, maxDays: 14 },
+  { id: "d4-7", label: "4-7 Days Out", minDays: 4, maxDays: 7 },
+  { id: "d1-3", label: "1-3 Days Out", minDays: 1, maxDays: 3 },
+  { id: "event-day", label: "Event Day / 0 Days Out", minDays: 0, maxDays: 0 },
+];
+
 const baseline = JSON.parse(read("daily_sales_baseline_summary.json"));
 const catalogueRows = parseCsv(read("event_catalogue.csv"));
 const salesRows = parseCsv(read("eventbrite_daily_ticket_sales.csv"));
@@ -116,6 +136,165 @@ for (const row of salesRows) {
 for (const eventId of Object.keys(salesByEvent)) {
   salesByEvent[eventId].sort((a, b) => a.saleDate.localeCompare(b.saleDate));
 }
+
+function daysToEvent(rawDaysOut) {
+  const days = num(rawDaysOut);
+  return days < 0 ? 0 : days;
+}
+
+function phaseFor(days, phases) {
+  return phases.find((phase) => days >= phase.minDays && days <= phase.maxDays) ?? phases[0];
+}
+
+function round1(value) {
+  return Math.round(value * 10) / 10;
+}
+
+function normalisePct(values) {
+  const total = values.reduce((sum, value) => sum + value, 0);
+  if (total <= 0) return values.map(() => 0);
+  const raw = values.map((value) => (value / total) * 100);
+  const rounded = raw.map((value) => round1(value));
+  const drift = round1(100 - rounded.reduce((sum, value) => sum + value, 0));
+  if (rounded.length > 0) {
+    const maxIndex = rounded.indexOf(Math.max(...rounded));
+    rounded[maxIndex] = round1(rounded[maxIndex] + drift);
+  }
+  return rounded;
+}
+
+function actionFor(kind, phase, ticketSharePct) {
+  if (phase.id === "event-day") return "FINAL CALL";
+  if (phase.id === "final-72h" || phase.id === "d1-3") return "MAX PUSH";
+  if (phase.id === "final-week" || phase.id === "d4-7") {
+    return ticketSharePct >= 12 ? "MAX PUSH" : "RAMP UP";
+  }
+  if (phase.id === "launch") return ticketSharePct >= 10 ? "PUSH HARD" : "RAMP UP";
+  if (phase.id === "d8-14") return ticketSharePct >= 12 ? "RAMP UP" : "HOLD / RETARGET";
+  if (phase.id === "d15-plus" || phase.id === "d15-29" || phase.id === "d30-59") {
+    return ticketSharePct >= 16 ? "RAMP UP" : "HOLD / RETARGET";
+  }
+  return kind === "standalone" ? "HOLD / RETARGET" : "HOLD / RETARGET";
+}
+
+function tacticalNote(kind, phase, ticketSharePct, budgetSharePct, action) {
+  const share = `${ticketSharePct.toFixed(1)}%`;
+  const budget = `${budgetSharePct.toFixed(1)}%`;
+  const windows =
+    kind === "standalone"
+      ? "Wednesday to Friday, plus 12:00 and 18:00 to 23:00 AEDT"
+      : "Wednesday to Friday, 18:00 to 23:00 AEDT";
+  if (action === "FINAL CALL") {
+    return `Event day holds ${share} of tickets. Keep ${budget} of budget for a final call on ${windows}, because same-night buying is hard for ads to catch.`;
+  }
+  if (action === "PUSH HARD") {
+    return `${phase.label} holds ${share} of tickets. Push hard with ${budget} of campaign budget, stacked on ${windows}.`;
+  }
+  if (action === "MAX PUSH") {
+    return `${phase.label} takes ${share} of tickets. Max push ${budget} of budget into ${windows}.`;
+  }
+  if (action === "RAMP UP") {
+    return `${phase.label} is lifting at ${share} of tickets. Ramp to ${budget} of budget on ${windows}.`;
+  }
+  return `${phase.label} is a quieter window at ${share} of tickets. Hold ${budget} of budget, retarget warm audiences, and keep ${windows} covered.`;
+}
+
+function buildLifecycle(kind, phases, filterFn) {
+  const ticketsByPhase = Object.fromEntries(phases.map((phase) => [phase.id, 0]));
+  const curveMap = new Map();
+  let totalTickets = 0;
+  let preEventTickets = 0;
+  const events = new Set();
+
+  for (const row of salesRows) {
+    if (!filterFn(row)) continue;
+    const paid = num(row.paid_tickets);
+    if (paid <= 0) continue;
+    const days = daysToEvent(row.days_out);
+    const phase = phaseFor(days, phases);
+    ticketsByPhase[phase.id] += paid;
+    totalTickets += paid;
+    if (days >= 1) preEventTickets += paid;
+    events.add(row.event_id);
+    const curveCap = kind === "standalone" ? 60 : 30;
+    const curveKey = days >= curveCap ? curveCap : days;
+    curveMap.set(curveKey, (curveMap.get(curveKey) ?? 0) + paid);
+  }
+
+  const ticketShares = phases.map((phase) =>
+    totalTickets ? round1((ticketsByPhase[phase.id] / totalTickets) * 100) : 0,
+  );
+  const eventDayIndex = phases.findIndex((phase) => phase.id === "event-day");
+  const eventDayTicketShare = ticketShares[eventDayIndex] ?? 0;
+  const eventDayBudgetShare = round1(
+    Math.min(18, eventDayTicketShare * (kind === "standalone" ? 0.75 : 0.2)),
+  );
+  const preEventPool = Math.max(0, 100 - eventDayBudgetShare);
+  const preEventWeights = phases.map((phase, index) =>
+    phase.id === "event-day" ? 0 : ticketsByPhase[phase.id],
+  );
+  const preEventShares = normalisePct(preEventWeights);
+  const budgetShares = phases.map((phase, index) => {
+    if (phase.id === "event-day") return eventDayBudgetShare;
+    return round1((preEventShares[index] / 100) * preEventPool);
+  });
+  const budgetDrift = round1(100 - budgetShares.reduce((sum, value) => sum + value, 0));
+  const maxBudgetIndex = budgetShares.indexOf(Math.max(...budgetShares));
+  budgetShares[maxBudgetIndex] = round1(budgetShares[maxBudgetIndex] + budgetDrift);
+
+  const builtPhases = phases.map((phase, index) => {
+    const ticketSharePct = ticketShares[index];
+    const budgetSharePct = budgetShares[index];
+    const action = actionFor(kind, phase, ticketSharePct);
+    return {
+      id: phase.id,
+      label: phase.label,
+      minDays: phase.minDays,
+      maxDays: phase.maxDays === 999 ? null : phase.maxDays,
+      paidTickets: ticketsByPhase[phase.id],
+      ticketSharePct,
+      budgetSharePct,
+      action,
+      tacticalNote: tacticalNote(kind, phase, ticketSharePct, budgetSharePct, action),
+    };
+  });
+
+  const maxCurveDay = kind === "standalone" ? 60 : 30;
+  const curve = [];
+  for (let days = maxCurveDay; days >= 0; days -= 1) {
+    const paidTickets = curveMap.get(days) ?? 0;
+    curve.push({
+      daysToEvent: days,
+      label: days === maxCurveDay ? `${maxCurveDay}+` : String(days),
+      paidTickets,
+      ticketSharePct: totalTickets ? round1((paidTickets / totalTickets) * 100) : 0,
+    });
+  }
+
+  return {
+    kind,
+    events: events.size,
+    paidTickets: totalTickets,
+    preEventPaidTickets: preEventTickets,
+    phases: builtPhases,
+    curve,
+  };
+}
+
+const lifecycle = {
+  generatedFrom: "eventbrite_daily_ticket_sales.csv",
+  note: "Lifecycle shares use paid Eventbrite tickets. After-midnight event-night sales (raw days_out -1) count as event day. Recommended Meta budget follows pre-event demand, with a capped event-day final-call slice because same-night club buying is hard for ads to influence.",
+  standalone: buildLifecycle(
+    "standalone",
+    STANDALONE_PHASES,
+    (row) => row.category === "Standalone Shows",
+  ),
+  clubNights: buildLifecycle(
+    "club",
+    CLUB_PHASES,
+    (row) => CLUB_CATEGORIES.has(row.category),
+  ),
+};
 
 const upcoming = [
   {
@@ -205,7 +384,11 @@ fs.writeFileSync(path.join(outDir, "catalogue.json"), JSON.stringify(archiveEven
 fs.writeFileSync(path.join(outDir, "daily-sales.json"), JSON.stringify(salesByEvent));
 fs.writeFileSync(path.join(outDir, "upcoming.json"), JSON.stringify(upcoming, null, 2));
 fs.writeFileSync(path.join(outDir, "meta.json"), JSON.stringify(meta, null, 2));
+fs.writeFileSync(path.join(outDir, "lifecycle.json"), JSON.stringify(lifecycle, null, 2));
 
 console.log(
   `Imported ${archiveEvents.length} archive events, ${salesRows.length} daily sales rows, ${upcoming.length} upcoming shows.`,
+);
+console.log(
+  `Lifecycle standalone ${lifecycle.standalone.paidTickets} tickets, club nights ${lifecycle.clubNights.paidTickets} tickets.`,
 );

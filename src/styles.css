@@ -443,6 +443,49 @@ tbody tr:hover {
   margin-top: 4px;
 }
 
+.lifecycle-list {
+  display: grid;
+  gap: 10px;
+}
+
+.lifecycle-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 12px;
+  border: 1px solid var(--line);
+  padding: 12px;
+  background: #0c0c0c;
+}
+
+.lifecycle-row.active {
+  border-color: var(--lime);
+}
+
+.lifecycle-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.lifecycle-kpis strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--lime);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.lifecycle-kpis .status {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+@media (max-width: 960px) {
+  .lifecycle-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 960px) {
   .kpi-grid,
   .metrics,

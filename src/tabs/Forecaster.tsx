@@ -10,8 +10,10 @@ import {
 } from "recharts";
 import type { Baseline, CategoryKey, UpcomingShow } from "../types";
 import { CornerFrame } from "../components/CornerFrame";
+import { LifecycleGuide } from "../components/LifecycleGuide";
 import { forecastShow } from "../lib/forecast";
 import { formatAud, formatInt, formatPct } from "../lib/format";
+import { kindFromForecastCategory, phaseForDays } from "../lib/lifecycle";
 import { daysUntil, type MelbourneClock } from "../lib/melbourne";
 
 const CATEGORIES: Array<{ key: CategoryKey; label: string }> = [
@@ -71,6 +73,8 @@ export function Forecaster({
       }),
     [baseline, category, sold, daysOut, target, breakEven, avgPrice, boost, clock.isoDate],
   );
+  const lifecycleKind = kindFromForecastCategory(category);
+  const currentPhase = phaseForDays(lifecycleKind, daysOut);
 
   return (
     <div className="show-grid">
@@ -244,6 +248,9 @@ export function Forecaster({
       <CornerFrame>
         <h3>Recommended Weekly Meta Ad-Spend Split</h3>
         <p className="note">Best daily push window: {result.pushWindow}.</p>
+        <p className="meta" style={{ marginTop: 8 }}>
+          Current lifecycle phase: {currentPhase.label} · {currentPhase.action}
+        </p>
         <div className="split" style={{ marginTop: 12 }}>
           {result.weekdaySplit.map((item) => (
             <div key={item.day}>
@@ -253,6 +260,12 @@ export function Forecaster({
           ))}
         </div>
       </CornerFrame>
+
+      <LifecycleGuide
+        daysOut={daysOut}
+        defaultKind={lifecycleKind}
+        weekdaySplit={result.weekdaySplit}
+      />
     </div>
   );
 }

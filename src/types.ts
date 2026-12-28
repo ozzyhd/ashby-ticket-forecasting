@@ -11,6 +11,48 @@ export type DayWindow = "pre_event_only" | "all_days";
 export type PaceStatus = "AHEAD" | "ON TRACK" | "BEHIND PACE";
 export type AdAction = "PUSH" | "HOLD" | "PULL BACK";
 export type BuyingPower = "PUSH SPEND" | "HOLD" | "PULL BACK";
+export type LifecycleAction =
+  | "PUSH HARD"
+  | "HOLD / RETARGET"
+  | "RAMP UP"
+  | "MAX PUSH"
+  | "FINAL CALL";
+export type LifecycleKind = "standalone" | "clubNights";
+
+export interface LifecyclePhase {
+  id: string;
+  label: string;
+  minDays: number;
+  maxDays: number | null;
+  paidTickets: number;
+  ticketSharePct: number;
+  budgetSharePct: number;
+  action: LifecycleAction;
+  tacticalNote: string;
+}
+
+export interface LifecycleCurvePoint {
+  daysToEvent: number;
+  label: string;
+  paidTickets: number;
+  ticketSharePct: number;
+}
+
+export interface LifecycleSeries {
+  kind: string;
+  events: number;
+  paidTickets: number;
+  preEventPaidTickets: number;
+  phases: LifecyclePhase[];
+  curve: LifecycleCurvePoint[];
+}
+
+export interface LifecycleData {
+  generatedFrom: string;
+  note: string;
+  standalone: LifecycleSeries;
+  clubNights: LifecycleSeries;
+}
 
 export interface UpcomingShow {
   id: string;

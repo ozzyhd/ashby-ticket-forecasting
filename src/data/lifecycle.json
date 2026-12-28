@@ -1,0 +1,708 @@
+{
+  "generatedFrom": "eventbrite_daily_ticket_sales.csv",
+  "note": "Lifecycle shares use paid Eventbrite tickets. After-midnight event-night sales (raw days_out -1) count as event day. Recommended Meta budget follows pre-event demand, with a capped event-day final-call slice because same-night club buying is hard for ads to influence.",
+  "standalone": {
+    "kind": "standalone",
+    "events": 11,
+    "paidTickets": 6906,
+    "preEventPaidTickets": 5507,
+    "phases": [
+      {
+        "id": "launch",
+        "label": "Launch / 60+ Days Out",
+        "minDays": 60,
+        "maxDays": null,
+        "paidTickets": 1377,
+        "ticketSharePct": 19.9,
+        "budgetSharePct": 21.2,
+        "action": "PUSH HARD",
+        "tacticalNote": "Launch / 60+ Days Out holds 19.9% of tickets. Push hard with 21.2% of campaign budget, stacked on Wednesday to Friday, plus 12:00 and 18:00 to 23:00 AEDT."
+      },
+      {
+        "id": "d30-59",
+        "label": "30-59 Days Out",
+        "minDays": 30,
+        "maxDays": 59,
+        "paidTickets": 973,
+        "ticketSharePct": 14.1,
+        "budgetSharePct": 15,
+        "action": "HOLD / RETARGET",
+        "tacticalNote": "30-59 Days Out is a quieter window at 14.1% of tickets. Hold 15.0% of budget, retarget warm audiences, and keep Wednesday to Friday, plus 12:00 and 18:00 to 23:00 AEDT covered."
+      },
+      {
+        "id": "d15-29",
+        "label": "15-29 Days Out",
+        "minDays": 15,
+        "maxDays": 29,
+        "paidTickets": 678,
+        "ticketSharePct": 9.8,
+        "budgetSharePct": 10.4,
+        "action": "HOLD / RETARGET",
+        "tacticalNote": "15-29 Days Out is a quieter window at 9.8% of tickets. Hold 10.4% of budget, retarget warm audiences, and keep Wednesday to Friday, plus 12:00 and 18:00 to 23:00 AEDT covered."
+      },
+      {
+        "id": "d8-14",
+        "label": "8-14 Days Out",
+        "minDays": 8,
+        "maxDays": 14,
+        "paidTickets": 593,
+        "ticketSharePct": 8.6,
+        "budgetSharePct": 9.2,
+        "action": "HOLD / RETARGET",
+        "tacticalNote": "8-14 Days Out is a quieter window at 8.6% of tickets. Hold 9.2% of budget, retarget warm audiences, and keep Wednesday to Friday, plus 12:00 and 18:00 to 23:00 AEDT covered."
+      },
+      {
+        "id": "final-week",
+        "label": "Final Week / 4-7 Days Out",
+        "minDays": 4,
+        "maxDays": 7,
+        "paidTickets": 662,
+        "ticketSharePct": 9.6,
+        "budgetSharePct": 10.2,
+        "action": "RAMP UP",
+        "tacticalNote": "Final Week / 4-7 Days Out is lifting at 9.6% of tickets. Ramp to 10.2% of budget on Wednesday to Friday, plus 12:00 and 18:00 to 23:00 AEDT."
+      },
+      {
+        "id": "final-72h",
+        "label": "Final 72h / 1-3 Days Out",
+        "minDays": 1,
+        "maxDays": 3,
+        "paidTickets": 1224,
+        "ticketSharePct": 17.7,
+        "budgetSharePct": 18.8,
+        "action": "MAX PUSH",
+        "tacticalNote": "Final 72h / 1-3 Days Out takes 17.7% of tickets. Max push 18.8% of budget into Wednesday to Friday, plus 12:00 and 18:00 to 23:00 AEDT."
+      },
+      {
+        "id": "event-day",
+        "label": "Event Day / 0 Days Out",
+        "minDays": 0,
+        "maxDays": 0,
+        "paidTickets": 1399,
+        "ticketSharePct": 20.3,
+        "budgetSharePct": 15.2,
+        "action": "FINAL CALL",
+        "tacticalNote": "Event day holds 20.3% of tickets. Keep 15.2% of budget for a final call on Wednesday to Friday, plus 12:00 and 18:00 to 23:00 AEDT, because same-night buying is hard for ads to catch."
+      }
+    ],
+    "curve": [
+      {
+        "daysToEvent": 60,
+        "label": "60+",
+        "paidTickets": 1377,
+        "ticketSharePct": 19.9
+      },
+      {
+        "daysToEvent": 59,
+        "label": "59",
+        "paidTickets": 13,
+        "ticketSharePct": 0.2
+      },
+      {
+        "daysToEvent": 58,
+        "label": "58",
+        "paidTickets": 17,
+        "ticketSharePct": 0.2
+      },
+      {
+        "daysToEvent": 57,
+        "label": "57",
+        "paidTickets": 31,
+        "ticketSharePct": 0.4
+      },
+      {
+        "daysToEvent": 56,
+        "label": "56",
+        "paidTickets": 123,
+        "ticketSharePct": 1.8
+      },
+      {
+        "daysToEvent": 55,
+        "label": "55",
+        "paidTickets": 12,
+        "ticketSharePct": 0.2
+      },
+      {
+        "daysToEvent": 54,
+        "label": "54",
+        "paidTickets": 14,
+        "ticketSharePct": 0.2
+      },
+      {
+        "daysToEvent": 53,
+        "label": "53",
+        "paidTickets": 16,
+        "ticketSharePct": 0.2
+      },
+      {
+        "daysToEvent": 52,
+        "label": "52",
+        "paidTickets": 23,
+        "ticketSharePct": 0.3
+      },
+      {
+        "daysToEvent": 51,
+        "label": "51",
+        "paidTickets": 18,
+        "ticketSharePct": 0.3
+      },
+      {
+        "daysToEvent": 50,
+        "label": "50",
+        "paidTickets": 53,
+        "ticketSharePct": 0.8
+      },
+      {
+        "daysToEvent": 49,
+        "label": "49",
+        "paidTickets": 25,
+        "ticketSharePct": 0.4
+      },
+      {
+        "daysToEvent": 48,
+        "label": "48",
+        "paidTickets": 10,
+        "ticketSharePct": 0.1
+      },
+      {
+        "daysToEvent": 47,
+        "label": "47",
+        "paidTickets": 21,
+        "ticketSharePct": 0.3
+      },
+      {
+        "daysToEvent": 46,
+        "label": "46",
+        "paidTickets": 13,
+        "ticketSharePct": 0.2
+      },
+      {
+        "daysToEvent": 45,
+        "label": "45",
+        "paidTickets": 31,
+        "ticketSharePct": 0.4
+      },
+      {
+        "daysToEvent": 44,
+        "label": "44",
+        "paidTickets": 25,
+        "ticketSharePct": 0.4
+      },
+      {
+        "daysToEvent": 43,
+        "label": "43",
+        "paidTickets": 25,
+        "ticketSharePct": 0.4
+      },
+      {
+        "daysToEvent": 42,
+        "label": "42",
+        "paidTickets": 40,
+        "ticketSharePct": 0.6
+      },
+      {
+        "daysToEvent": 41,
+        "label": "41",
+        "paidTickets": 23,
+        "ticketSharePct": 0.3
+      },
+      {
+        "daysToEvent": 40,
+        "label": "40",
+        "paidTickets": 26,
+        "ticketSharePct": 0.4
+      },
+      {
+        "daysToEvent": 39,
+        "label": "39",
+        "paidTickets": 30,
+        "ticketSharePct": 0.4
+      },
+      {
+        "daysToEvent": 38,
+        "label": "38",
+        "paidTickets": 65,
+        "ticketSharePct": 0.9
+      },
+      {
+        "daysToEvent": 37,
+        "label": "37",
+        "paidTickets": 48,
+        "ticketSharePct": 0.7
+      },
+      {
+        "daysToEvent": 36,
+        "label": "36",
+        "paidTickets": 30,
+        "ticketSharePct": 0.4
+      },
+      {
+        "daysToEvent": 35,
+        "label": "35",
+        "paidTickets": 32,
+        "ticketSharePct": 0.5
+      },
+      {
+        "daysToEvent": 34,
+        "label": "34",
+        "paidTickets": 16,
+        "ticketSharePct": 0.2
+      },
+      {
+        "daysToEvent": 33,
+        "label": "33",
+        "paidTickets": 24,
+        "ticketSharePct": 0.3
+      },
+      {
+        "daysToEvent": 32,
+        "label": "32",
+        "paidTickets": 22,
+        "ticketSharePct": 0.3
+      },
+      {
+        "daysToEvent": 31,
+        "label": "31",
+        "paidTickets": 105,
+        "ticketSharePct": 1.5
+      },
+      {
+        "daysToEvent": 30,
+        "label": "30",
+        "paidTickets": 42,
+        "ticketSharePct": 0.6
+      },
+      {
+        "daysToEvent": 29,
+        "label": "29",
+        "paidTickets": 32,
+        "ticketSharePct": 0.5
+      },
+      {
+        "daysToEvent": 28,
+        "label": "28",
+        "paidTickets": 37,
+        "ticketSharePct": 0.5
+      },
+      {
+        "daysToEvent": 27,
+        "label": "27",
+        "paidTickets": 34,
+        "ticketSharePct": 0.5
+      },
+      {
+        "daysToEvent": 26,
+        "label": "26",
+        "paidTickets": 31,
+        "ticketSharePct": 0.4
+      },
+      {
+        "daysToEvent": 25,
+        "label": "25",
+        "paidTickets": 45,
+        "ticketSharePct": 0.7
+      },
+      {
+        "daysToEvent": 24,
+        "label": "24",
+        "paidTickets": 53,
+        "ticketSharePct": 0.8
+      },
+      {
+        "daysToEvent": 23,
+        "label": "23",
+        "paidTickets": 28,
+        "ticketSharePct": 0.4
+      },
+      {
+        "daysToEvent": 22,
+        "label": "22",
+        "paidTickets": 49,
+        "ticketSharePct": 0.7
+      },
+      {
+        "daysToEvent": 21,
+        "label": "21",
+        "paidTickets": 39,
+        "ticketSharePct": 0.6
+      },
+      {
+        "daysToEvent": 20,
+        "label": "20",
+        "paidTickets": 21,
+        "ticketSharePct": 0.3
+      },
+      {
+        "daysToEvent": 19,
+        "label": "19",
+        "paidTickets": 46,
+        "ticketSharePct": 0.7
+      },
+      {
+        "daysToEvent": 18,
+        "label": "18",
+        "paidTickets": 40,
+        "ticketSharePct": 0.6
+      },
+      {
+        "daysToEvent": 17,
+        "label": "17",
+        "paidTickets": 47,
+        "ticketSharePct": 0.7
+      },
+      {
+        "daysToEvent": 16,
+        "label": "16",
+        "paidTickets": 77,
+        "ticketSharePct": 1.1
+      },
+      {
+        "daysToEvent": 15,
+        "label": "15",
+        "paidTickets": 99,
+        "ticketSharePct": 1.4
+      },
+      {
+        "daysToEvent": 14,
+        "label": "14",
+        "paidTickets": 47,
+        "ticketSharePct": 0.7
+      },
+      {
+        "daysToEvent": 13,
+        "label": "13",
+        "paidTickets": 99,
+        "ticketSharePct": 1.4
+      },
+      {
+        "daysToEvent": 12,
+        "label": "12",
+        "paidTickets": 44,
+        "ticketSharePct": 0.6
+      },
+      {
+        "daysToEvent": 11,
+        "label": "11",
+        "paidTickets": 45,
+        "ticketSharePct": 0.7
+      },
+      {
+        "daysToEvent": 10,
+        "label": "10",
+        "paidTickets": 99,
+        "ticketSharePct": 1.4
+      },
+      {
+        "daysToEvent": 9,
+        "label": "9",
+        "paidTickets": 115,
+        "ticketSharePct": 1.7
+      },
+      {
+        "daysToEvent": 8,
+        "label": "8",
+        "paidTickets": 144,
+        "ticketSharePct": 2.1
+      },
+      {
+        "daysToEvent": 7,
+        "label": "7",
+        "paidTickets": 140,
+        "ticketSharePct": 2
+      },
+      {
+        "daysToEvent": 6,
+        "label": "6",
+        "paidTickets": 106,
+        "ticketSharePct": 1.5
+      },
+      {
+        "daysToEvent": 5,
+        "label": "5",
+        "paidTickets": 158,
+        "ticketSharePct": 2.3
+      },
+      {
+        "daysToEvent": 4,
+        "label": "4",
+        "paidTickets": 258,
+        "ticketSharePct": 3.7
+      },
+      {
+        "daysToEvent": 3,
+        "label": "3",
+        "paidTickets": 423,
+        "ticketSharePct": 6.1
+      },
+      {
+        "daysToEvent": 2,
+        "label": "2",
+        "paidTickets": 294,
+        "ticketSharePct": 4.3
+      },
+      {
+        "daysToEvent": 1,
+        "label": "1",
+        "paidTickets": 507,
+        "ticketSharePct": 7.3
+      },
+      {
+        "daysToEvent": 0,
+        "label": "0",
+        "paidTickets": 1399,
+        "ticketSharePct": 20.3
+      }
+    ]
+  },
+  "clubNights": {
+    "kind": "club",
+    "events": 194,
+    "paidTickets": 39048,
+    "preEventPaidTickets": 15188,
+    "phases": [
+      {
+        "id": "d15-plus",
+        "label": "15+ Days Out",
+        "minDays": 15,
+        "maxDays": null,
+        "paidTickets": 1475,
+        "ticketSharePct": 3.8,
+        "budgetSharePct": 8.5,
+        "action": "HOLD / RETARGET",
+        "tacticalNote": "15+ Days Out is a quieter window at 3.8% of tickets. Hold 8.5% of budget, retarget warm audiences, and keep Wednesday to Friday, 18:00 to 23:00 AEDT covered."
+      },
+      {
+        "id": "d8-14",
+        "label": "8-14 Days Out",
+        "minDays": 8,
+        "maxDays": 14,
+        "paidTickets": 974,
+        "ticketSharePct": 2.5,
+        "budgetSharePct": 5.6,
+        "action": "HOLD / RETARGET",
+        "tacticalNote": "8-14 Days Out is a quieter window at 2.5% of tickets. Hold 5.6% of budget, retarget warm audiences, and keep Wednesday to Friday, 18:00 to 23:00 AEDT covered."
+      },
+      {
+        "id": "d4-7",
+        "label": "4-7 Days Out",
+        "minDays": 4,
+        "maxDays": 7,
+        "paidTickets": 4050,
+        "ticketSharePct": 10.4,
+        "budgetSharePct": 23.4,
+        "action": "RAMP UP",
+        "tacticalNote": "4-7 Days Out is lifting at 10.4% of tickets. Ramp to 23.4% of budget on Wednesday to Friday, 18:00 to 23:00 AEDT."
+      },
+      {
+        "id": "d1-3",
+        "label": "1-3 Days Out",
+        "minDays": 1,
+        "maxDays": 3,
+        "paidTickets": 8689,
+        "ticketSharePct": 22.3,
+        "budgetSharePct": 50.3,
+        "action": "MAX PUSH",
+        "tacticalNote": "1-3 Days Out takes 22.3% of tickets. Max push 50.3% of budget into Wednesday to Friday, 18:00 to 23:00 AEDT."
+      },
+      {
+        "id": "event-day",
+        "label": "Event Day / 0 Days Out",
+        "minDays": 0,
+        "maxDays": 0,
+        "paidTickets": 23860,
+        "ticketSharePct": 61.1,
+        "budgetSharePct": 12.2,
+        "action": "FINAL CALL",
+        "tacticalNote": "Event day holds 61.1% of tickets. Keep 12.2% of budget for a final call on Wednesday to Friday, 18:00 to 23:00 AEDT, because same-night buying is hard for ads to catch."
+      }
+    ],
+    "curve": [
+      {
+        "daysToEvent": 30,
+        "label": "30+",
+        "paidTickets": 241,
+        "ticketSharePct": 0.6
+      },
+      {
+        "daysToEvent": 29,
+        "label": "29",
+        "paidTickets": 15,
+        "ticketSharePct": 0
+      },
+      {
+        "daysToEvent": 28,
+        "label": "28",
+        "paidTickets": 7,
+        "ticketSharePct": 0
+      },
+      {
+        "daysToEvent": 27,
+        "label": "27",
+        "paidTickets": 10,
+        "ticketSharePct": 0
+      },
+      {
+        "daysToEvent": 26,
+        "label": "26",
+        "paidTickets": 10,
+        "ticketSharePct": 0
+      },
+      {
+        "daysToEvent": 25,
+        "label": "25",
+        "paidTickets": 22,
+        "ticketSharePct": 0.1
+      },
+      {
+        "daysToEvent": 24,
+        "label": "24",
+        "paidTickets": 48,
+        "ticketSharePct": 0.1
+      },
+      {
+        "daysToEvent": 23,
+        "label": "23",
+        "paidTickets": 447,
+        "ticketSharePct": 1.1
+      },
+      {
+        "daysToEvent": 22,
+        "label": "22",
+        "paidTickets": 117,
+        "ticketSharePct": 0.3
+      },
+      {
+        "daysToEvent": 21,
+        "label": "21",
+        "paidTickets": 60,
+        "ticketSharePct": 0.2
+      },
+      {
+        "daysToEvent": 20,
+        "label": "20",
+        "paidTickets": 47,
+        "ticketSharePct": 0.1
+      },
+      {
+        "daysToEvent": 19,
+        "label": "19",
+        "paidTickets": 59,
+        "ticketSharePct": 0.2
+      },
+      {
+        "daysToEvent": 18,
+        "label": "18",
+        "paidTickets": 71,
+        "ticketSharePct": 0.2
+      },
+      {
+        "daysToEvent": 17,
+        "label": "17",
+        "paidTickets": 110,
+        "ticketSharePct": 0.3
+      },
+      {
+        "daysToEvent": 16,
+        "label": "16",
+        "paidTickets": 105,
+        "ticketSharePct": 0.3
+      },
+      {
+        "daysToEvent": 15,
+        "label": "15",
+        "paidTickets": 106,
+        "ticketSharePct": 0.3
+      },
+      {
+        "daysToEvent": 14,
+        "label": "14",
+        "paidTickets": 68,
+        "ticketSharePct": 0.2
+      },
+      {
+        "daysToEvent": 13,
+        "label": "13",
+        "paidTickets": 94,
+        "ticketSharePct": 0.2
+      },
+      {
+        "daysToEvent": 12,
+        "label": "12",
+        "paidTickets": 120,
+        "ticketSharePct": 0.3
+      },
+      {
+        "daysToEvent": 11,
+        "label": "11",
+        "paidTickets": 147,
+        "ticketSharePct": 0.4
+      },
+      {
+        "daysToEvent": 10,
+        "label": "10",
+        "paidTickets": 163,
+        "ticketSharePct": 0.4
+      },
+      {
+        "daysToEvent": 9,
+        "label": "9",
+        "paidTickets": 198,
+        "ticketSharePct": 0.5
+      },
+      {
+        "daysToEvent": 8,
+        "label": "8",
+        "paidTickets": 184,
+        "ticketSharePct": 0.5
+      },
+      {
+        "daysToEvent": 7,
+        "label": "7",
+        "paidTickets": 272,
+        "ticketSharePct": 0.7
+      },
+      {
+        "daysToEvent": 6,
+        "label": "6",
+        "paidTickets": 402,
+        "ticketSharePct": 1
+      },
+      {
+        "daysToEvent": 5,
+        "label": "5",
+        "paidTickets": 1328,
+        "ticketSharePct": 3.4
+      },
+      {
+        "daysToEvent": 4,
+        "label": "4",
+        "paidTickets": 2048,
+        "ticketSharePct": 5.2
+      },
+      {
+        "daysToEvent": 3,
+        "label": "3",
+        "paidTickets": 2245,
+        "ticketSharePct": 5.7
+      },
+      {
+        "daysToEvent": 2,
+        "label": "2",
+        "paidTickets": 2647,
+        "ticketSharePct": 6.8
+      },
+      {
+        "daysToEvent": 1,
+        "label": "1",
+        "paidTickets": 3797,
+        "ticketSharePct": 9.7
+      },
+      {
+        "daysToEvent": 0,
+        "label": "0",
+        "paidTickets": 23860,
+        "ticketSharePct": 61.1
+      }
+    ]
+  }
+}
