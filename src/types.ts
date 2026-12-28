@@ -1,0 +1,144 @@
+export type CategoryKey =
+  | "Overall"
+  | "Nerve Melbourne"
+  | "Stamina Club"
+  | "Club Casa"
+  | "Standalone Shows"
+  | "Standalone Shows excl. Sandbox festival";
+
+export type DayWindow = "pre_event_only" | "all_days";
+
+export type PaceStatus = "AHEAD" | "ON TRACK" | "BEHIND PACE";
+export type AdAction = "PUSH" | "HOLD" | "PULL BACK";
+export type BuyingPower = "PUSH SPEND" | "HOLD" | "PULL BACK";
+
+export interface UpcomingShow {
+  id: string;
+  name: string;
+  venue: string;
+  eventDate: string;
+  platform: string;
+  category: string;
+  forecastCategory: CategoryKey;
+  sold: number;
+  target: number;
+  capacity: number;
+  breakEven: number;
+  avgPrice: number;
+  faceRevenue: number;
+  revenueTarget: number;
+  notes: string;
+}
+
+export interface ArchiveEvent {
+  orgId: string;
+  eventId: string;
+  eventName: string;
+  category: string;
+  subtype: string;
+  status: string;
+  eventDate: string;
+  venue: string;
+  paidTickets: number;
+  freeTickets: number;
+}
+
+export interface DailySale {
+  saleDate: string;
+  dayOfWeek: string;
+  daysOut: number;
+  paidOrders: number;
+  paidTickets: number;
+  freeTickets: number;
+  faceRevenueAud: number;
+  grossRevenueAud: number;
+}
+
+export interface DayShare {
+  day_of_week: string;
+  paid_tickets: number;
+  paid_ticket_share_pct: number;
+  index_vs_even_share: number;
+  face_revenue_aud: number;
+  avg_paid_tickets_per_active_day: number;
+}
+
+export interface HourShare {
+  hour: number;
+  paid_tickets: number;
+  share_pct: number;
+}
+
+export interface PaceMilestone {
+  days_out: number;
+  pooled_cumulative_pct: number;
+  median_event_cumulative_pct: number;
+  p25_event_cumulative_pct: number;
+  p75_event_cumulative_pct: number;
+}
+
+export interface Baseline {
+  generated_at_melbourne: string;
+  coverage: Record<
+    string,
+    {
+      events_with_paid_sales: number;
+      paid_orders: number;
+      paid_tickets: number;
+      face_revenue_aud: number;
+      event_day_paid_ticket_share_pct: number;
+    }
+  >;
+  day_of_week: Record<
+    string,
+    {
+      all_days: { days: DayShare[] };
+      pre_event_only: { days: DayShare[] };
+    }
+  >;
+  hour_of_day: Record<
+    string,
+    {
+      all_days: HourShare[];
+      pre_event_only: HourShare[];
+    }
+  >;
+  days_out_pacing: Record<
+    string,
+    {
+      events_included: number;
+      milestones: PaceMilestone[];
+    }
+  >;
+}
+
+export interface Meta {
+  generatedAtMelbourne: string;
+  dataUpdatedLabel: string;
+  source: string;
+  archiveEventCount: number;
+  paidOrders: number;
+  paidTickets: number;
+  coverageNote: string;
+}
+
+export interface ForecastResult {
+  conservativeTickets: number;
+  expectedTickets: number;
+  optimisticTickets: number;
+  conservativeRevenue: number;
+  expectedRevenue: number;
+  optimisticRevenue: number;
+  gapToBreakEven: number;
+  gapToTarget: number;
+  expectedPctAtDaysOut: number;
+  daily: Array<{
+    date: string;
+    weekday: string;
+    daysOut: number;
+    expectedTickets: number;
+    cumulative: number;
+  }>;
+  weekdaySplit: Array<{ day: string; sharePct: number }>;
+  pushWindow: string;
+}

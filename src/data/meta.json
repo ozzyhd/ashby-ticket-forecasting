@@ -1,0 +1,9 @@
+{
+  "generatedAtMelbourne": "2026-12-28 13:13 AEDT",
+  "dataUpdatedLabel": "28 DEC 2026 (WEEKLY AUTO-SYNC)",
+  "source": "Eventbrite API v3 organisation orders (status=all, expand=attendees), orgs 1109990390283 Ashby Projects, 193932742550 KINETIX GROUP PTY LTD, 1046024884263 SANDBOX GROUP",
+  "archiveEventCount": 205,
+  "paidOrders": 29285,
+  "paidTickets": 45954,
+  "coverageNote": "Eventbrite coverage is 205 events. Eventflo, Oztix and Square door sales are tracked separately and are not in this historical baseline."
+}
