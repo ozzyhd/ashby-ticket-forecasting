@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import type { Baseline, BuyingPower, MetaAdsData, UpcomingShow } from "../types";
 import metaAdsJson from "../data/meta-ads.json";
 import { CornerFrame } from "../components/CornerFrame";
+import { EventMetaPanel } from "../components/EventMetaPanel";
 import {
   adAction,
   interpolateCumulative,
@@ -32,6 +33,7 @@ export function LivePacing({
   onReset: () => void;
   onForecast: (show: UpcomingShow) => void;
 }) {
+  const [openShowId, setOpenShowId] = useState<string | null>(null);
   const [draft, setDraft] = useState({
     name: "",
     venue: "",
@@ -265,10 +267,45 @@ export function LivePacing({
               <button className="btn fill" type="button" onClick={() => onForecast(show)}>
                 Forecast This Show
               </button>
+              <button className="btn" type="button" onClick={() => setOpenShowId(show.id)}>
+                Open Event Page
+              </button>
             </div>
           </CornerFrame>
         );
       })}
+
+      {openShowId && (() => {
+        const show = shows.find((item) => item.id === openShowId);
+        if (!show) return null;
+        return (
+          <div className="drawer" onClick={() => setOpenShowId(null)}>
+            <aside className="drawer-panel" onClick={(event) => event.stopPropagation()}>
+              <button className="btn ghost" type="button" onClick={() => setOpenShowId(null)}>
+                Close
+              </button>
+              <h2 style={{ marginTop: 16 }}>{show.name}</h2>
+              <p className="meta">
+                {formatDateSafe(show.eventDate)} · {show.venue} · {show.platform}
+              </p>
+              <EventMetaPanel
+                todayIso={clock.isoDate}
+                event={{
+                  id: show.id,
+                  name: show.name,
+                  category: show.category,
+                  eventDate: show.eventDate,
+                  paidTickets: show.sold,
+                  platform: show.platform,
+                  targetTickets: show.capacity || show.target,
+                  capacity: show.capacity || show.target,
+                  avgPrice: show.avgPrice,
+                }}
+              />
+            </aside>
+          </div>
+        );
+      })()}
 
       <CornerFrame>
         <h2>Add Upcoming Show</h2>

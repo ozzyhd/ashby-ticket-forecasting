@@ -1,23 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  CartesianGrid,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
 import catalogueJson from "../data/catalogue.json";
 import salesJson from "../data/daily-sales.json";
 import type { ArchiveEvent, DailySale } from "../types";
 import { CornerFrame } from "../components/CornerFrame";
+import { EventMetaPanel } from "../components/EventMetaPanel";
 import { cleanCopy, formatAud, formatDateAu, formatInt } from "../lib/format";
+import { listPill } from "../lib/eventMeta";
 
 const catalogue = catalogueJson as ArchiveEvent[];
 const salesByEvent = salesJson as Record<string, DailySale[]>;
 
-export function Archive() {
+export function Archive({ todayIso }: { todayIso: string }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [year, setYear] = useState("All");
@@ -61,7 +54,7 @@ export function Archive() {
         <h2>Event Archive</h2>
         <p className="note">
           Search {catalogue.length} historical Eventbrite events with paid sales. Click a
-          row to open the daily sales chart.
+          row to open the event page with Meta spend and ad recommendations.
         </p>
         <div className="search" style={{ marginTop: 14 }}>
           <input
@@ -99,18 +92,36 @@ export function Archive() {
                 <th>Category</th>
                 <th>Venue</th>
                 <th>Paid</th>
+                <th>Meta</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map((event) => (
-                <tr key={event.eventId} onClick={() => setSelected(event)}>
-                  <td>{formatDateAu(event.eventDate)}</td>
-                  <td>{cleanCopy(event.eventName)}</td>
-                  <td>{event.category}</td>
-                  <td>{event.venue}</td>
-                  <td>{formatInt(event.paidTickets)}</td>
-                </tr>
-              ))}
+              {rows.map((event) => {
+                const pill = listPill(
+                  {
+                    id: event.eventId,
+                    name: event.eventName,
+                    category: event.category,
+                    eventDate: event.eventDate,
+                    paidTickets: event.paidTickets,
+                  },
+                  todayIso,
+                );
+                return (
+                  <tr key={event.eventId} onClick={() => setSelected(event)}>
+                    <td>{formatDateAu(event.eventDate)}</td>
+                    <td>{cleanCopy(event.eventName)}</td>
+                    <td>{event.category}</td>
+                    <td>{event.venue}</td>
+                    <td>{formatInt(event.paidTickets)}</td>
+                    <td>
+                      {pill.summary.hasCampaigns
+                        ? `${formatAud(pill.summary.spendAud, 0)} · ${pill.signal.signal}`
+                        : "No Meta"}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -144,36 +155,20 @@ export function Archive() {
                 <strong>{formatInt(series.length)}</strong>
               </div>
             </div>
-            <div style={{ width: "100%", height: 280 }}>
-              <ResponsiveContainer>
-                <LineChart data={series}>
-                  <CartesianGrid stroke="#242424" />
-                  <XAxis
-                    dataKey="saleDate"
-                    tick={{ fill: "#A0A0A0", fontSize: 10, fontFamily: "IBM Plex Mono" }}
-                  />
-                  <YAxis
-                    tick={{ fill: "#A0A0A0", fontSize: 10, fontFamily: "IBM Plex Mono" }}
-                  />
-                  <Tooltip
-                    formatter={(value) => formatInt(Number(value))}
-                    contentStyle={{
-                      background: "#111",
-                      border: "1px solid #242424",
-                      fontFamily: "IBM Plex Mono",
-                    }}
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="paidTickets"
-                    name="Paid tickets"
-                    stroke="#A0FF00"
-                    strokeWidth={2}
-                    dot={false}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
+            <EventMetaPanel
+              todayIso={todayIso}
+              ticketSeries={series}
+              event={{
+                id: selected.eventId,
+                name: selected.eventName,
+                category: selected.category,
+                eventDate: selected.eventDate,
+                paidTickets: selected.paidTickets,
+                targetTickets: selected.paidTickets,
+                capacity: selected.paidTickets,
+                avgPrice: selected.paidTickets ? face / selected.paidTickets : 45,
+              }}
+            />
           </aside>
         </div>
       )}

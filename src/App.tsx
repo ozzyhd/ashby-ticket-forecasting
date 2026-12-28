@@ -10,7 +10,6 @@ import { Forecaster } from "./tabs/Forecaster";
 import { Trends } from "./tabs/Trends";
 import { Archive } from "./tabs/Archive";
 import { Compare } from "./tabs/Compare";
-import { MetaAds } from "./tabs/MetaAds";
 
 const baseline = baselineJson as Baseline;
 const meta = metaJson as Meta;
@@ -20,7 +19,6 @@ const TABS = [
   { id: "forecast", label: "Ticket Sales Forecaster" },
   { id: "trends", label: "Historical Trends" },
   { id: "compare", label: "Compare Events" },
-  { id: "meta", label: "Meta Ads" },
   { id: "archive", label: "Event Archive" },
 ] as const;
 
@@ -117,8 +115,7 @@ export default function App() {
         )}
         {tab === "trends" && <Trends baseline={baseline} meta={meta} />}
         {tab === "compare" && <Compare />}
-        {tab === "meta" && <MetaAds />}
-        {tab === "archive" && <Archive />}
+        {tab === "archive" && <Archive todayIso={clock.isoDate} />}
       </div>
     </div>
   );

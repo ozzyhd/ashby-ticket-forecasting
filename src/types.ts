@@ -216,6 +216,8 @@ export interface MetaCampaign {
   dailyBudgetAud: number | null;
   lifetimeBudgetAud: number | null;
   spendAud: number;
+  impressions: number;
+  clicks: number;
   spendLast7dAud: number;
   purchases: number;
   purchaseValueAud: number;
@@ -279,6 +281,16 @@ export interface MetaAdsData {
   upcomingSignals: Record<
     string,
     { spendAud: number; roas: number; signal: string; purchases: number }
+  >;
+  dailyByCampaign: Record<
+    string,
+    Array<{
+      date: string;
+      spendAud: number;
+      impressions: number;
+      clicks: number;
+      purchases: number;
+    }>
   >;
   notes: string[];
 }

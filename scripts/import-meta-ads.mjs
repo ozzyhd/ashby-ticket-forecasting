@@ -170,12 +170,24 @@ export function buildMetaAds({ rawDir, parseCsv, baseline, upcoming }) {
     return date.toISOString().slice(0, 10);
   })();
   const last7ByCampaign = new Map();
+  const dailyByCampaign = {};
   for (const row of dailyCampaign) {
+    if (!dailyByCampaign[row.campaign_id]) dailyByCampaign[row.campaign_id] = [];
+    dailyByCampaign[row.campaign_id].push({
+      date: row.date_start,
+      spendAud: num(row.spend),
+      impressions: num(row.impressions),
+      clicks: num(row.clicks),
+      purchases: num(row.purchases),
+    });
     if (row.date_start < last7Start) continue;
     last7ByCampaign.set(
       row.campaign_id,
       (last7ByCampaign.get(row.campaign_id) ?? 0) + num(row.spend),
     );
+  }
+  for (const campaignId of Object.keys(dailyByCampaign)) {
+    dailyByCampaign[campaignId].sort((a, b) => a.date.localeCompare(b.date));
   }
 
   const signalById = new Map((signalsFile.signals ?? []).map((row) => [row.campaign_id, row]));
@@ -216,6 +228,8 @@ export function buildMetaAds({ rawDir, parseCsv, baseline, upcoming }) {
       dailyBudgetAud: campaign.daily_budget_aud,
       lifetimeBudgetAud: campaign.lifetime_budget_aud,
       spendAud,
+      impressions: num(ticket.impressions ?? campaign.window_totals?.impressions),
+      clicks: num(ticket.clicks ?? campaign.window_totals?.clicks),
       spendLast7dAud: round2(last7ByCampaign.get(campaign.id) ?? num(sourceSignal?.spend_last_7d_aud)),
       purchases,
       purchaseValueAud,
@@ -317,6 +331,7 @@ export function buildMetaAds({ rawDir, parseCsv, baseline, upcoming }) {
         },
       ]),
     ),
+    dailyByCampaign,
     notes: [
       "Eventflo events Yasmin, Justin Jay and SHUFFA use Meta purchases and ROAS plus approximate Eventflo snapshot counts until Eventflo daily exports are added.",
       "Meta pixel purchases are directional. Square door sales are excluded.",
