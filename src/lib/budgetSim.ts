@@ -17,16 +17,24 @@ export function metaTickets(spend: number, cpa: number, baselineSpend: number) {
   return (spend / cpa) * efficiency;
 }
 
+export function maxMetaTickets(cpa: number, baselineSpend: number) {
+  const anchor = Math.max(baselineSpend, cpa);
+  return anchor / (cpa * 0.65);
+}
+
 export function spendForTickets(tickets: number, cpa: number, baselineSpend: number) {
-  if (tickets <= 0) return 0;
+  if (tickets <= 0) return { spend: 0, reachable: true };
+  const capTickets = maxMetaTickets(cpa, baselineSpend) * 0.92;
+  const reachable = tickets <= capTickets;
+  const target = reachable ? tickets : capTickets;
   let low = 0;
-  let high = Math.max(baselineSpend * 8, tickets * cpa * 6, 100);
+  let high = Math.max(baselineSpend * 8, target * cpa * 4, 100);
   for (let i = 0; i < 28; i += 1) {
     const mid = (low + high) / 2;
-    if (metaTickets(mid, cpa, baselineSpend) < tickets) low = mid;
+    if (metaTickets(mid, cpa, baselineSpend) < target) low = mid;
     else high = mid;
   }
-  return high;
+  return { spend: high, reachable };
 }
 
 export function remainingDays(eventDate: string, todayIso: string) {

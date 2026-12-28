@@ -4,7 +4,6 @@ import metaAdsJson from "../data/meta-ads.json";
 import { CornerFrame } from "../components/CornerFrame";
 import { EventMetaPanel } from "../components/EventMetaPanel";
 import {
-  adAction,
   interpolateCumulative,
   milestones,
   paceStatus,
@@ -20,7 +19,6 @@ export function LivePacing({
   baseline,
   clock,
   shows,
-  buying,
   onChange,
   onReset,
   onForecast,
@@ -120,7 +118,6 @@ export function LivePacing({
         );
         const expectedSold = show.target * (expectedPct / 100);
         const status = paceStatus(show.sold, expectedSold);
-        const action = adAction(status, buying);
         const pctTarget = show.target ? (show.sold / show.target) * 100 : 0;
         const pctBreakEven = show.breakEven ? (show.sold / show.breakEven) * 100 : 0;
         const remaining = Math.max(0, show.target - show.sold);
@@ -147,13 +144,6 @@ export function LivePacing({
                   }`}
                 >
                   {status}
-                </span>
-                <span
-                  className={`status ${
-                    action === "PUSH" ? "ahead" : action === "PULL BACK" ? "behind" : "track"
-                  }`}
-                >
-                  Meta {action}
                 </span>
                 {metaAds.upcomingSignals[show.id] && (
                   <>

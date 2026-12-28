@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import {
   CartesianGrid,
   Line,
+  Legend,
   LineChart,
   ResponsiveContainer,
   Tooltip,
@@ -215,6 +216,7 @@ export function EventMetaPanel({
                 <CartesianGrid stroke="#242424" />
                 <XAxis
                   dataKey="date"
+                  minTickGap={28}
                   tick={{ fill: "#A0A0A0", fontSize: 10, fontFamily: "IBM Plex Mono" }}
                 />
                 <YAxis tick={{ fill: "#A0A0A0", fontSize: 10, fontFamily: "IBM Plex Mono" }} />
@@ -225,6 +227,7 @@ export function EventMetaPanel({
                     fontFamily: "IBM Plex Mono",
                   }}
                 />
+                <Legend />
                 <Line
                   type="monotone"
                   dataKey="paidTickets"

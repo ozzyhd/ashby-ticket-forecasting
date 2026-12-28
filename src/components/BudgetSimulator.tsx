@@ -100,10 +100,11 @@ export function BudgetSimulator({
 
   const reverse = useMemo(() => {
     const gap = Math.max(0, targetTickets - forward.baselineTickets);
-    const additionalSpend = spendForTickets(gap, cpa, baselineSpend);
+    const solved = spendForTickets(gap, cpa, baselineSpend);
+    const additionalSpend = solved.spend;
     const daily = additionalSpend / days;
-    const effectiveCpa = gap > 0 ? additionalSpend / gap : 0;
-    const saturated = effectiveCpa > cpa * 1.8 || daily > maxDaily;
+    const effectiveCpa = gap > 0 ? additionalSpend / Math.max(gap, 1) : 0;
+    const saturated = !solved.reachable || effectiveCpa > cpa * 1.8 || daily > maxDaily;
     return { gap, additionalSpend, daily, effectiveCpa, saturated };
   }, [baselineSpend, cpa, days, forward.baselineTickets, maxDaily, targetTickets]);
 
